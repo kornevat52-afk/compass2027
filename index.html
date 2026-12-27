@@ -3,7 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Бизнес-компас 2027</title>
+["Козерог","Земля",1,19],["Водолей","Воздух",2,18],["Рыбы","Вода",3,20],["Овен","Огонь",4,19],
+["Телец","Земля",5,20],["Близнецы","Воздух",6,20],["Рак","Вода",7,22],["Лев","Огонь",8,22],
+["Дева","Земля",9,22],["Весы","Воздух",10,22],["Скорпион","Вода",11,21],["Стрелец","Огонь",12,21],["Козерог","Земля",12,31]
+];
+for (let x of s) if (m < x[2] || (m === x[2] && d <= x[3])) return x;
+return s[0];
+}
+function calc() {
+const name = document.getElementById("uname").value || "Предприниматель";
+const bd = document.getElementById("bdate").value;
+if (!bd) return;
+localStorage.setItem("un", name); localStorage.setItem("bd", bd);
+const [y, m, d] = bd.split('-').map(Number);
+pYear = red(d + m + 2027);
+const z = zodiac(d, m);
+document.getElementById("z-badge").innerText = "Знак: " + z[0];
+document.getElementById("e-badge").innerText = "Стихия: " + z[1];
+document.getElementById("y-badge").innerText = "Личный год: " + pYear;
+document.getElementById("g-title").innerText = name + ": " + YEARS[pYear].t;
+document.getElementById("y-sum").innerText = YEARS[pYear].d;
+let bonus =;
+if (z[1] === "Огонь") bonus =;
+if (z[1] === "Земля") bonus =;
+if (z[1] === "Воздух") bonus =;
+const curve = YEARS[pYear].c.map((v, i) => Math.min(100, v + bonus[i]));
+if (typeof Chart !== "undefined") {
+const ctx = document.getElementById("chart").getContext("2d");
+if (chart) chart.destroy();
+chart = new Chart(ctx, {
+type: "line",
+data: { labels: MONTHS.map(x=>x.slice(0,3)), datasets: [{ data: curve, borderColor: "#6D2E3B", backgroundColor: "rgba(109,46,59,.12)", borderWidth: 3, fill: true, tension: .35 }] },
+options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 40, max: 100 } } }
+});
+}
+selMonth(mIdx);
+}
+function selMonth(idx) {
+mIdx = idx;
+const nav = document.getElementById("m-nav");
+nav.innerHTML = "";
+MONTHS.forEach((m, i) => {
+const b = document.createElement("button");
+b.className = "m-btn" + (i === idx ? " active" : "");
+b.innerText = m;
+b.onclick = () => selMonth(i);
+nav.appendChild(b);
+});
+const pm = red(pYear + idx + 1);
+const f = M_DATA[pm];
+document.getElementById("m-title").innerText = MONTHS[idx] + " 2027 — " + f.tag;
+document.getElementById("c-pos").innerText = f.pos;
+document.getElementById("c-fin").innerText = f.fin;
+document.getElementById("c-risk").innerText = f.risk;
+document.getElementById("notes").value = localStorage.getItem("n27_" + idx) || "";
+}
+function saveNote() { localStorage.setItem("n27_" + mIdx, document.getElementById("notes").value); }
 <script src="https://jsdelivr.net"></script>
 <script src="https://unpkg.com"></script>
 <style>
@@ -203,3 +258,6 @@ document.getElementById("c-risk").innerText = f.risk;
 document.getElementById("notes").value = localStorage.getItem("n27_" + idx) || "";
 }
 function saveNote() { localStorage.setItem("n27_" + mIdx, document.getElementById("notes").value); }
+</script>
+</body>
+</html>
