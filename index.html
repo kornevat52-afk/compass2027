@@ -1,337 +1,205 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Бизнес-компас 2027</title>
-    <script src="https://jsdelivr.net"></script>
-    <script src="https://unpkg.com"></script>
-    <style>
-        :root {
-            --bg-cream: #F7F5F0;
-            --card-white: #FFFFFF;
-            --burgundy: #6D2E3B;
-            --burgundy-light: #8F4353;
-            --text-dark: #2C2727;
-            --text-muted: #787171;
-            --border-soft: #E6E1D8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.45;
-            padding-top: env(safe-area-inset-top, 16px);
-            padding-bottom: env(safe-area-inset-bottom, 24px);
-        }
-
-        #paywall-screen {
-            position: fixed;
-            inset: 0;
-            background: rgba(44, 39, 39, 0.92);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 16px;
-        }
-
-        .paywall-box {
-            background: var(--card-white);
-            max-width: 400px;
-            width: 100%;
-            padding: 28px 22px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .paywall-box h2 {
-            color: var(--burgundy);
-            margin-bottom: 10px;
-            font-size: 22px;
-        }
-
-        .paywall-box p {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .pay-btn {
-            background: #0077FF;
-            color: white;
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            border: none;
-            margin-bottom: 16px;
-            cursor: pointer;
-            display: block;
-            text-decoration: none;
-        }
-
-        .divider {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin: 12px 0;
-        }
-
-        .app-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 16px;
-            display: none;
-        }
-
-        header {
-            margin-bottom: 18px;
-        }
-
-        .brand-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--burgundy);
-        }
-
-        .brand-subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .input-panel {
-            background: var(--card-white);
-            padding: 16px;
-            border-radius: 16px;
-            border: 1px solid var(--border-soft);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .form-group {
-            flex: 1;
-            min-width: 140px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        input {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            font-size: 15px;
-            background: var(--bg-cream);
-            color: var(--text-dark);
-        }
-
-        button.primary-btn {
-            background: var(--burgundy);
-            color: white;
-            border: none;
-            padding: 13px 20px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .hero-banner {
-            background: linear-gradient(135deg, var(--burgundy) 0%, #4A1D26 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 18px;
-            margin-bottom: 18px;
-        }
-
-        .hero-badges {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            background: rgba(255,255,255,0.18);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-
-        .hero-banner h1 {
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .chart-card {
-            background: var(--card-white);
-            padding: 18px;
-            border-radius: 16px;
-            border: 1px solid var(--border-soft);
-            margin-bottom: 18px;
-        }
-
-        .chart-wrapper {
-            height: 220px;
-            width: 100%;
-            margin-top: 12px;
-        }
-
-        .months-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .month-btn {
-            background: var(--card-white);
-            color: var(--text-dark);
-            border: 1px solid var(--border-soft);
-            padding: 10px 4px;
-            font-size: 13px;
-            border-radius: 10px;
-            text-align: center;
-            cursor: pointer;
-        }
-
-        .month-btn.active {
-            background: var(--burgundy);
-            color: white;
-            border-color: var(--burgundy);
-            font-weight: 600;
-        }
-
-        .details-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .detail-card {
-            background: var(--card-white);
-            padding: 18px;
-            border-radius: 16px;
-            border: 1px solid var(--border-soft);
-        }
-
-        .detail-card h3 {
-            font-size: 15px;
-            color: var(--burgundy);
-            margin-bottom: 8px;
-        }
-
-        .detail-card p {
-            font-size: 14px;
-        }
-
-        .notes-area {
-            width: 100%;
-            min-height: 80px;
-            margin-top: 8px;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-soft);
-            background: var(--bg-cream);
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Бизнес-компас 2027</title>
+<script src="https://jsdelivr.net"></script>
+<script src="https://unpkg.com"></script>
+<style>
+:root{--bg:#F7F5F0;--card:#FFF;--brand:#6D2E3B;--text:#2C2727;--muted:#787171;--line:#E6E1D8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.45;padding:16px}
+#paywall{position:fixed;inset:0;background:rgba(44,39,39,.92);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+.box{background:var(--card);max-width:400px;width:100%;padding:28px 22px;border-radius:20px;text-align:center}
+.box h2{color:var(--brand);margin-bottom:10px}
+.box p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.pay-btn{background:#0077FF;color:#fff;width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:600;display:block;text-decoration:none;margin-bottom:14px}
+.app{max-width:800px;margin:0 auto;display:none}
+.panel,.card{background:var(--card);padding:16px;border-radius:16px;border:1px solid var(--line);margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.col{flex:1;min-width:140px}
+label{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--bg);color:var(--text)}
+button.btn{background:var(--brand);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.hero{background:linear-gradient(135deg,var(--brand),#4A1D26);color:#fff;padding:20px;border-radius:18px;margin-bottom:16px}
+.badges{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px;font-size:12px}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.m-btn{background:var(--card);border:1px solid var(--line);padding:10px 4px;font-size:13px;border-radius:10px;cursor:pointer}
+.m-btn.active{background:var(--brand);color:#fff;font-weight:600}
+.card h3{font-size:15px;color:var(--brand);margin-bottom:6px}
+.card p{font-size:14px}
+</style>
 </head>
 <body>
 
-    <div id="paywall-screen">
-        <div class="paywall-box">
-            <h2>Бизнес-компас 2027</h2>
-            <p>Персональная стратегия позиционирования, финансов и рисков на основе вашей даты рождения.</p>
-            
-            <a href="https://vk.com" target="_blank" class="pay-btn">
-                Оплатить доступ (990 ₽)
-            </a>
-            
-            <div class="divider">Уже оплатили? Введите ваш ключ доступа:</div>
-            
-            <input type="text" id="access-code-input" placeholder="Например: XXXX-2027" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
-            <button class="primary-btn" onclick="checkAccess()">Активировать планер</button>
-            <p id="error-msg" style="color: #c0392b; margin-top: 8px; margin-bottom: 0; display: none; font-size: 13px;">Неверный ключ доступа. Проверьте сообщение после оплаты.</p>
-        </div>
+<div id="paywall">
+  <div class="box">
+    <h2>Бизнес-компас 2027</h2>
+    <p>Персональная стратегия позиционирования, финансов и рисков по дате рождения.</p>
+    <a href="https://vk.com" target="_blank" class="pay-btn">Оплатить доступ (990 ₽)</a>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Уже оплатили? Введите ключ из сообщения:</div>
+    <input type="text" id="code-in" placeholder="Например: XXXX-2027" style="margin-bottom:10px;text-align:center;font-weight:bold">
+    <button class="btn" onclick="unlock()">Активировать планер</button>
+    <p id="err" style="color:#c0392b;margin-top:8px;margin-bottom:0;display:none;font-size:13px">Неверный ключ доступа</p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <h2 style="color:var(--brand)">Бизнес-компас 2027</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Астро-нумерологический календарь предпринимателя</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="col"><label>Имя / Проект</label><input type="text" id="uname" placeholder="Ваше имя"></div>
+      <div class="col"><label>Дата рождения</label><input type="date" id="bdate" value="1992-05-15"></div>
     </div>
+    <button class="btn" onclick="calc()">Рассчитать 2027 год</button>
+  </div>
 
-    <div class="app-container" id="main-app">
-        <header>
-            <div class="brand-title">Бизнес-компас 2027</div>
-            <div class="brand-subtitle">Персональный финансовый и астро-нумерологический календарь</div>
-        </header>
+  <div class="hero">
+    <div class="badges">
+      <span class="badge" id="z-badge">Знак: Телец</span>
+      <span class="badge" id="e-badge">Стихия: Земля</span>
+      <span class="badge" id="y-badge">Личный год: 8</span>
+    </div>
+    <h1 id="g-title" style="font-size:19px;margin-bottom:6px">Стратегия на 2027 год</h1>
+    <p id="y-sum" style="opacity:.92;font-size:14px"></p>
+  </div>
 
-        <div class="input-panel">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Имя / Проект</label>
-                    <input type="text" id="user-name" placeholder="Ваше имя">
-                </div>
-                <div class="form-group">
-                    <label>Дата рождения</label>
-                    <input type="date" id="birth-date" value="1992-05-15">
-                </div>
-            </div>
-            <button class="primary-btn" onclick="calculateForecast()">Обновить расчет</button>
-        </div>
+  <div class="card">
+    <div style="font-weight:700;font-size:15px">График денежной емкости (2027)</div>
+    <div style="height:210px;margin-top:10px"><canvas id="chart"></canvas></div>
+  </div>
 
-        <div class="hero-banner">
-            <div class="hero-badges">
-                <span class="badge" id="zodiac-badge">Знак: Телец</span>
-                <span class="badge" id="element-badge">Стихия: Земля</span>
-                <span class="badge" id="year-num-badge">Личный год: 8</span>
-            </div>
-            <h1 id="greeting-title">Стратегия на 2027 год</h1>
-            <p id="year-summary" style="opacity: 0.92; font-size: 14px;"></p>
-        </div>
+  <div class="months" id="m-nav"></div>
+  <h3 id="m-title" style="margin-bottom:12px;color:var(--brand)">Январь 2027</h3>
 
-        <div class="chart-card">
-            <div style="font-weight: 700; font-size: 15px;">График денежной емкости по месяцам</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Нажмите на месяц ниже для разбора</div>
-            <div class="chart-wrapper">
-                <canvas id="businessChart"></canvas>
-            </div>
-        </div>
+  <div class="card"><h3>🎯 Позиционирование и проявленность</h3><p id="c-pos"></p></div>
+  <div class="card"><h3>💰 Финансы и денежные решения</h3><p id="c-fin"></p></div>
+  <div class="card"><h3>⚠️ Главные риски месяца</h3><p id="c-risk"></p></div>
+  <div class="card"><h3>✍️ Мои задачи на месяц</h3><textarea id="notes" rows="3" placeholder="Ваши цели..." oninput="saveNote()"></textarea></div>
+</div>
 
-        <div class="months-grid" id="months-nav"></div>
+<script>
+const CODES = ["PROFIT27", "START2027", "VIP777"];
+const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const YEARS = {
+  1:{t:"Год старта и личного бренда",d:"Время запускать новые продукты и занимать лидерскую позицию.",c:[75,80,95,85,70,65,80,90,88,75,82,90]},
+  2:{t:"Год партнерств и коллабораций",d:"Деньги приходят через людей, союзы и сарафанное радио.",c:[60,75,70,85,80,75,65,78,92,85,80,75]},
+  3:{t:"Год масштабирования через маркетинг",d:"Пик публичности. Ваше оружие — охваты, выступления и харизма.",c:[70,72,88,92,95,85,75,82,90,88,78,85]},
+  4:{t:"Год фундамента и твердых систем",d:"Наведите порядок в финансах, документах и команде для будущего взлета.",c:[65,70,75,80,85,82,78,84,88,90,85,80]},
+  5:{t:"Год прорыва и смены масштаба",d:"Тестируйте новые гипотезы, выходите на новые рынки и меняйте подачу.",c:[80,85,75,90,95,88,70,85,92,96,85,90]},
+  6:{t:"Год репутации и высокого чека",d:"Фокус на качестве и сервисе. Отличное время для повышения цен.",c:[68,74,82,85,88,92,80,78,86,90,94,88]},
+  7:{t:"Год глубокой экспертности и стратегии",d:"Упаковывайте знания, создавайте методологии из позиции наставника.",c:[62,68,74,78,72,85,90,82,86,80,76,84]},
+  8:{t:"Год больших денег и масштабирования",d:"Год финансового результата. Мыслите категориями инвестиций и прибыли.",c:[72,78,85,90,88,82,76,94,96,92,88,95]},
+  9:{t:"Год трансформации и ребрендинга",d:"Закрывайте нерентабельные проекты и готовьтесь к новому 9-летнему циклу.",c:[82,76,70,68,75,80,72,68,85,88,82,78]}
+};
+const M_DATA = {
+  1:{tag:"Старт",pos:"Заявляйте о новых проектах, запускайте тест новых продуктов.",fin:"Выделите бюджет на тесты рекламы, но не сливайте все в один канал.",risk:"Импульсивные траты и попытка сделать всё без делегирования."},
+  2:{tag:"Партнерство",pos:"Идеально для совместных эфиров и сделок через личное общение.",fin:"Доход зависит от переговоров. Держите финансовую подушку.",risk:"Сомнения в себе и зависимость от чужого мнения."},
+  3:{tag:"Продажи",pos:"Максимальная видимость! Выходите в клипы и сторис, пишите посты.",fin:"Отличный месяц для прогревов и продаж флагманских продуктов.",risk:"Расфокус: схватиться за 5 идей сразу и не довести до кассы."},
+  4:{tag:"Система",pos:"Транслируйте надежность, твердые факты, цифры и кейсы.",fin:"Считайте маржинальность, оптимизируйте расходы и налоги.",risk:"Выгорание от рутины и страх внедрять новые инструменты."},
+  5:{tag:"Масштаб",pos:"Добавьте дерзости, расскажите о трансформациях в бизнесе.",fin:"Неожиданные финансовые возможности, рост трафика.",risk:"Хаос в расписании и срыв дедлайнов из-за резкой смены планов."},
+  6:{tag:"Высокий чек",pos:"Позиционирование через заботу, эстетику и высокий сервис.",fin:"Продажи по теплой базе, удачный момент для повышения цен.",risk:"Попытка угодить всем клиентам в ущерб собственной прибыли."},
+  7:{tag:"Стратегия",pos:"Позиция аналитика. Меньше суеты — больше глубоких разборов.",fin:"Лучшая инвестиция месяца — в аудит бизнеса и свои знания.",risk:"Закрытость: если совсем пропасть из соцсетей, упадут охваты."},
+  8:{tag:"Денежный пик",pos:"Транслируйте масштаб и лидерство, ведите переговоры на равных.",fin:"Самый денежный период. Фокус на крупных чеках и B2B-сделках.",risk:"Жесткость в переговорах и переоценка своих ресурсов."},
+  9:{tag:"Обновление",pos:"Подводите итоги и готовите аудиторию к обновлению линейки.",fin:"Соберите дебиторку, закройте невыгодные подписки и проекты.",risk:"Ностальгия по старым методам, которые уже не приносят прибыль."}
+};
 
-        <h3 id="selected-month-title" style="margin-bottom: 12px; color: var(--burgundy); font-size: 17px;">Январь 2027</h3>
+let chart = null, mIdx = 0, pYear = 8;
 
-        <div class="details-grid">
-            <div class="detail-card">
-                <h3>🎯 Позиционирование и проявленность</h3>
-                <p id="card-positioning"></p>
-            </div>
-            <div class="detail-card">
-                <h3>💰 Финансы и денежные решения</h3>
-                <p id="card-finance"></p>
-            </div>
+window.onload = async () => {
+  if (window.vkBridge) {
+    vkBridge.send('VKWebAppInit');
+    try {
+      const u = await vkBridge.send('VKWebAppGetUserInfo');
+      if (u.first_name && !localStorage.getItem("un")) document.getElementById("uname").value = u.first_name;
+      if (u.bdate && u.bdate.split('.').length === 3 && !localStorage.getItem("bd")) {
+        const [d,m,y] = u.bdate.split('.');
+        document.getElementById("bdate").value = `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+      }
+    } catch(e){}
+  }
+  if (localStorage.getItem("ok") === "1") {
+    document.getElementById("paywall").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  }
+  if (localStorage.getItem("un")) document.getElementById("uname").value = localStorage.getItem("un");
+  if (localStorage.getItem("bd")) document.getElementById("bdate").value = localStorage.getItem("bd");
+  calc();
+};
+
+function unlock() {
+  const v = document.getElementById("code-in").value.trim().toUpperCase();
+  if (CODES.includes(v)) {
+    localStorage.setItem("ok", "1");
+    document.getElementById("paywall").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    calc();
+  } else {
+    document.getElementById("err").style.display = "block";
+  }
+}
+
+function red(n) { while(n > 9) n = String(n).split('').reduce((a,b)=>a+ +b, 0); return n || 9; }
+
+function zodiac(d, m) {
+  const s = [
+      ["Козерог","Земля",1,19],["Водолей","Воздух",2,18],["Рыбы","Вода",3,20],["Овен","Огонь",4,19],
+["Телец","Земля",5,20],["Близнецы","Воздух",6,20],["Рак","Вода",7,22],["Лев","Огонь",8,22],
+["Дева","Земля",9,22],["Весы","Воздух",10,22],["Скорпион","Вода",11,21],["Стрелец","Огонь",12,21],["Козерог","Земля",12,31]
+];
+for (let x of s) if (m < x[2] || (m === x[2] && d <= x[3])) return x;
+return s[0];
+}
+function calc() {
+const name = document.getElementById("uname").value || "Предприниматель";
+const bd = document.getElementById("bdate").value;
+if (!bd) return;
+localStorage.setItem("un", name); localStorage.setItem("bd", bd);
+const [y, m, d] = bd.split('-').map(Number);
+pYear = red(d + m + 2027);
+const z = zodiac(d, m);
+document.getElementById("z-badge").innerText = "Знак: " + z[0];
+document.getElementById("e-badge").innerText = "Стихия: " + z[1];
+document.getElementById("y-badge").innerText = "Личный год: " + pYear;
+document.getElementById("g-title").innerText = name + ": " + YEARS[pYear].t;
+document.getElementById("y-sum").innerText = YEARS[pYear].d;
+let bonus =;
+if (z[1] === "Огонь") bonus =;
+if (z[1] === "Земля") bonus =;
+if (z[1] === "Воздух") bonus =;
+const curve = YEARS[pYear].c.map((v, i) => Math.min(100, v + bonus[i]));
+if (typeof Chart !== "undefined") {
+const ctx = document.getElementById("chart").getContext("2d");
+if (chart) chart.destroy();
+chart = new Chart(ctx, {
+type: "line",
+data: { labels: MONTHS.map(x=>x.slice(0,3)), datasets: [{ data: curve, borderColor: "#6D2E3B", backgroundColor: "rgba(109,46,59,.12)", borderWidth: 3, fill: true, tension: .35 }] },
+options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 40, max: 100 } } }
+});
+}
+selMonth(mIdx);
+}
+function selMonth(idx) {
+mIdx = idx;
+const nav = document.getElementById("m-nav");
+nav.innerHTML = "";
+MONTHS.forEach((m, i) => {
+const b = document.createElement("button");
+b.className = "m-btn" + (i === idx ? " active" : "");
+b.innerText = m;
+b.onclick = () => selMonth(i);
+nav.appendChild(b);
+});
+const pm = red(pYear + idx + 1);
+const f = M_DATA[pm];
+document.getElementById("m-title").innerText = MONTHS[idx] + " 2027 — " + f.tag;
+document.getElementById("c-pos").innerText = f.pos;
+document.getElementById("c-fin").innerText = f.fin;
+document.getElementById("c-risk").innerText = f.risk;
+document.getElementById("notes").value = localStorage.getItem("n27_" + idx) || "";
+}
+function saveNote() { localStorage.setItem("n27_" + mIdx, document.getElementById("notes").value); }
