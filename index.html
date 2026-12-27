@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Бизнес-компас 2027</title>
+    <!-- Графики -->
+    <script src="https://jsdelivr.net"></script>
+    <!-- Официальная библиотека для работы внутри ВКонтакте -->
+    <script src="https://unpkg.com"></script>
+    <style>
+        :root {
+            --bg-cream: #F7F5F0;
+            --card-white: #FFFFFF;
+            --burgundy: #6D2E3B;
+            --burgundy-light: #8F4353;
+            --text-dark: #2C2727;
+            --text-muted: #787171;
+            --border-soft: #E6E1D8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.45;
+            /* Отступы для безопасных зон смартфонов в VK Mini Apps */
+            padding-top: env(safe-area-inset-top, 16px);
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+        }
+
+        /* Экран оплаты (Paywall) */
+        #paywall-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 39, 39, 0.92);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .paywall-box {
+            background: var(--card-white);
+            max-width: 400px;
+            width: 100%;
+            padding: 28px 22px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .paywall-box h2 {
+            color: var(--burgundy);
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .paywall-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .pay-btn {
+            background: #0077FF; /* Фирменный синий цвет кнопки оплаты ВК */
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            margin-bottom: 16px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .divider {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 12px 0;
+            position: relative;
+        }
+
+        /* Основной макет */
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+            display: none;
+        }
+
+        header {
+            margin-bottom: 18px;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--burgundy);
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .input-panel {
+            background: var(--card-white);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            font-size: 15px;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+        }
+
+        button.primary-btn {
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--burgundy) 0%, #4A1D26 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.18);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .hero-banner h1 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .chart-card {
+            background: var(--card-white);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            margin-bottom: 18px;
+        }
+
+        .chart-wrapper {
+            height: 220px;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .month-btn {
+            background: var(--card-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-soft);
+            padding: 10px 4px;
+            font-size: 13px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .month-btn.active {
+            background: var(--burgundy);
+            color: white;
+            border-color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .detail-card {
+            background: var(--card-white);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .detail-card h3 {
+            font-size: 15px;
+            color: var(--burgundy);
+            margin-bottom: 8px;
+        }
+
+        .detail-card p {
+            font-size: 14px;
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 80px;
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-cream);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Экран оплаты и активации -->
+    <div id="paywall-screen">
+        <div class="paywall-box">
+            <h2>Бизнес-компас 2027</h2>
+            <p>Персональная стратегия позиционирования, финансов и рисков на основе вашей даты рождения.</p>
+            
+            <!-- Ссылка на оплату через VK Pay / сообщения группы (замените ссылку на свою) -->
+            <a href="https://vk.com" target="_blank" class="pay-btn">
+                Оплатить доступ (990 ₽)
+            </a>
+            
+            <div class="divider">Уже оплатили? Введите код из сообщения:</div>
+            
+            <input type="text" id="access-code-input" placeholder="Например: BIZ2027" style="margin-bottom: 10px; text-align: center; font-weight: bold;">
+            <button class="primary-btn" onclick="checkAccess()">Активировать планер</button>
+            <p id="error-msg" style="color: #c0392b; margin-top: 8px; margin-bottom: 0; display: none; font-size: 13px;">Неверный код доступа</p>
+        </div>
+    </div>
+
+    <!-- Основное приложение -->
+    <div class="app-container" id="main-app">
+        <header>
+            <div class="brand-title">Бизнес-компас 2027</div>
+            <div class="brand-subtitle">Персональный финансовый и астро-нумерологический календарь</div>
+        </header>
+
+        <div class="input-panel">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Имя / Проект</label>
+                    <input type="text" id="user-name" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Дата рождения</label>
+                    <input type="date" id="birth-date" value="1992-05-15">
+                </div>
+            </div>
+            <button class="primary-btn" onclick="calculateForecast()">Обновить расчет</button>
+        </div>
+
+        <div class="hero-banner">
+            <div class="hero-badges">
+                <span class="badge" id="zodiac-badge">Знак: Телец</span>
+                <span class="badge" id="element-badge">Стихия: Земля</span>
+                <span class="badge" id="year-num-badge">Личный год: 8</span>
+            </div>
+            <h1 id="greeting-title">Стратегия на 2027 год</h1>
+            <p id="year-summary" style="opacity: 0.92; font-size: 14px;"></p>
+        </div>
+
+        <div class="chart-card">
+            <div style="font-weight: 700; font-size: 15px;">График денежной емкости по месяцам</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Нажмите на месяц ниже для разбора</div>
+            <div class="chart-wrapper">
+                <canvas id="businessChart"></canvas>
+            </div>
+        </div>
+
+        <div class="months-grid" id="months-nav"></div>
