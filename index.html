@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Бизнес-компас 2027</title>
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+<style>
+:root{--bg:#F7F5F0;--card:#FFF;--brand:#6D2E3B;--brand-dark:#4A1D26;--gold:#C59B5F;--text:#2C2727;--muted:#787171;--line:#E6E1D8;--ok-bg:#EDF7ED;--ok-txt:#1E4620}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);line-height:1.45;padding:16px;padding-top:env(safe-area-inset-top,16px);padding-bottom:env(safe-area-inset-bottom,24px)}
+#paywall{position:fixed;inset:0;background:rgba(44,39,39,.92);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+.box{background:var(--card);max-width:400px;width:100%;padding:28px 22px;border-radius:20px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.box h2{color:var(--brand);margin-bottom:10px}
+.box p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.pay-btn{background:#0077FF;color:#fff;width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:600;display:block;text-decoration:none;margin-bottom:14px}
+.app{max-width:800px;margin:0 auto;display:none}
+.panel,.card{background:var(--card);padding:16px;border-radius:16px;border:1px solid var(--line);margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.col{flex:1;min-width:140px}
+label{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--bg);color:var(--text)}
+button.btn{background:var(--brand);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+button.btn-sm{background:var(--bg);color:var(--brand);border:1px solid var(--brand);padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+button.btn-sm.active{background:var(--brand);color:#fff}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;padding:20px;border-radius:18px;margin-bottom:16px}
+.badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px;font-size:12px}
+.motto-box{margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.1);border-left:3px solid #F3D5A5;border-radius:8px}
+.motto-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#F3D5A5;font-weight:700;margin-bottom:3px}
+.motto-txt{font-size:14px;font-style:italic;color:#fff}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.svg-wrap{width:100%;overflow:hidden;background:#FCFBF9;border-radius:12px;border:1px solid #EFECE6;padding:8px}
+svg{width:100%;height:auto;display:block}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.m-btn{background:var(--card);border:1px solid var(--line);padding:10px 4px;font-size:13px;border-radius:10px;cursor:pointer;position:relative}
+.m-btn.active{background:var(--brand);color:#fff;font-weight:600;border-color:var(--brand)}
+.m-btn.has-tasks::after{content:"•";color:var(--gold);font-size:18px;position:absolute;top:1px;right:6px;line-height:1}
+.card h3{font-size:15px;color:var(--brand);margin-bottom:6px}
+.card p{font-size:14px}
+.feedback{background:var(--ok-bg);color:var(--ok-txt);padding:12px 14px;border-radius:12px;font-size:13px;margin:12px 0;border:1px solid #C8E6C9;display:none}
+.task-group{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.tg-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+.task-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:14px}
+.task-item.done span{text-decoration:line-through;color:var(--muted)}
+.task-left{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1}
+.del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+.roadmap-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.roadmap-row:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+
+<div id="paywall">
+  <div class="box">
+    <h2>Бизнес-компас 2027</h2>
+    <p>Персональная стратегия позиционирования, финансов и рисков по дате рождения.</p>
+    <a href="https://vk.com" target="_blank" class="pay-btn">Оплатить доступ (300 ₽)</a>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Уже оплатили? Введите ключ из сообщения:</div>
+    <input type="text" id="code-in" placeholder="Например: XXXX-2027" style="margin-bottom:10px;text-align:center;font-weight:bold">
+    <button class="btn" onclick="unlock()">Активировать планер</button>
+    <p id="err" style="color:#c0392b;margin-top:8px;margin-bottom:0;display:none;font-size:13px">Неверный ключ доступа</p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <h2 style="color:var(--brand)">Бизнес-компас 2027</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Астро-нумерологический календарь предпринимателя</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="col"><label>Имя / Проект</label><input type="text" id="uname" placeholder="Ваше имя" oninput="calc()"></div>
+      <div class="col"><label>Дата рождения</label><input type="date" id="bdate" value="1992-05-15" onchange="calc()"></div>
+    </div>
+    <button class="btn" onclick="calc()">Пересчитать стратегию</button>
+  </div>
+
+  <div class="hero">
+    <div class="badges">
+      <span class="badge" id="z-badge">Знак: Телец</span>
+      <span class="badge" id="e-badge">Стихия: Земля</span>
+      <span class="badge" id="y-badge">Личный год: 8</span>
+    </div>
+    <h1 id="g-title" style="font-size:19px;margin-bottom:6px">Стратегия на 2027 год</h1>
+    <p id="y-sum" style="opacity:.92;font-size:14px"></p>
+    <div class="motto-box">
+      <div class="motto-lbl">Ваш девиз на 2027 год</div>
+      <div class="motto-txt" id="y-motto">«Мой масштаб равен смелости моих решений и твердости моих систем»</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chart-top">
+      <div>
+        <div style="font-weight:700;font-size:15px">График денежной емкости (2027)</div>
+        <div style="font-size:12px;color:var(--muted)" id="peak-info">Пиковый месяц: Сентябрь (96%)</div>
+      </div>
+      <button class="btn-sm" id="zoom-btn" onclick="toggleZoom()">🔍 Приблизить месяц</button>
+    </div>
+    <div class="svg-wrap" id="chart-box"></div>
+  </div>
+
+  <div class="months" id="m-nav"></div>
+  <h3 id="m-title" style="margin-bottom:12px;color:var(--brand)">Январь 2027</h3>
+
+  <div class="card"><h3>🎯 Позиционирование и проявленность</h3><p id="c-pos"></p></div>
+  <div class="card"><h3>💰 Финансы и денежные решения</h3><p id="c-fin"></p></div>
+  <div class="card"><h3>⚠️ Главные риски месяца</h3><p id="c-risk"></p></div>
+
+  <div class="card">
+    <h3>✍️ Мои цели и задачи на <span id="task-m-name">Январь</span></h3>
+    <div class="row" style="margin-top:8px">
+      <div class="col" style="flex:2">
+        <input type="text" id="new-task-txt" placeholder="Например: Запустить новый продукт или поднять чек...">
+      </div>
+      <div class="col" style="flex:1">
+        <select id="new-task-cat">
+          <option value="fin">💰 Финансы и доход</option>
+          <option value="pos">🎯 Проявленность</option>
+          <option value="sys">🛡️ Система и защита</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="addTask()">Записать цель</button>
+    <div class="feedback" id="task-feedback"></div>
+    <div id="tasks-container"></div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Единый маршрут действий на 2027 год</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Все ваши записанные цели по месяцам (нажмите на месяц для перехода):</p>
+    <div id="roadmap-list"></div>
+  </div>
+</div>
+
+<script>
+const CODES = ["PROFIT27", "START2027", "VIP777"];
+const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+
+const YEARS = {
+  1:{t:"Год старта и личного бренда",d:"Время запускать новые продукты и занимать лидерскую позицию.",c:[74,82,95,84,68,62,78,91,86,72,80,92],m:["«Я задаю правила игры в своей нише и смело иду первым»","«Моя главная точка роста там, где я действую без оглядки на других»"]},
+  2:{t:"Год партнерств и коллабораций",d:"Деньги приходят через людей, союзы и сарафанное радио.",c:[58,76,68,86,82,74,60,79,94,85,78,72],m:["«Мои сильные союзы умножают мой доход быстрее одиночных усилий»","«Я притягиваю людей и проекты, с которыми мы растем взаимно»"]},
+  3:{t:"Год масштабирования через маркетинг",d:"Пик публичности. Ваше оружие — охваты, выступления и харизма.",c:[68,74,89,93,97,84,72,80,91,86,75,88],m:["«Когда я звучу громко и ярко — ко мне приходят мои клиенты»","«Моя харизма и открытость напрямую конвертируются в капитал»"]},
+  4:{t:"Год фундамента и твердых систем",d:"Наведите порядок в финансах, документах и команде для будущего взлета.",c:[62,68,74,82,88,80,75,86,90,94,84,78],m:["«Порядок в цифрах и процессах — мой главный трамплин к большим деньгам»","«Я строю бизнес-систему, которая работает надежно и приносит прибыль»"]},
+  5:{t:"Год прорыва и смены масштаба",d:"Тестируйте новые гипотезы, выходите на новые рынки и меняйте подачу.",c:[82,88,72,91,96,85,66,84,93,98,82,89],m:["«Свобода от старых рамок открывает для меня новые денежные рынки»","«Я легко масштабируюсь через смелые тесты и быстрые решения»"]},
+  6:{t:"Год репутации и высокого чека",d:"Фокус на качестве и сервисе. Отличное время для повышения цен.",c:[66,74,82,86,90,95,78,76,88,92,96,86],m:["«Качество моего продукта и уровень сервиса сами продают за высокий чек»","«Я создаю ценность, за которую клиенты платят с благодарностью»"]},
+  7:{t:"Год глубокой экспертности и стратегии",d:"Упаковывайте знания, создавайте методологии из позиции наставника.",c:[58,64,72,78,70,86,94,84,89,78,74,85],m:["«Моя глубина и стратегия стоят дороже любой суеты на рынке»","«Я продаю не время, а точные решения и авторскую систему»"]},
+  8:{t:"Год больших денег и масштабирования",d:"Год финансового результата. Мыслите категориями инвестиций и прибыли.",c:[70,78,86,91,87,80,74,95,98,92,86,96],m:["«Мой масштаб равен смелости моих решений и твердости моих систем»","«Я управляю деньгами как инвестор и получаю достойную отдачу»"]},
+  9:{t:"Год трансформации и ребрендинга",d:"Закрывайте нерентабельные проекты и готовьтесь к новому 9-летнему циклу.",c:[86,78,68,64,74,82,70,66,88,91,80,75],m:["«Отпуская всё лишнее, я освобождаю место для бизнеса нового уровня»","«Я завершаю старые циклы в плюсе и с ясным видением будущего»"]}
+};
+
+const M_DATA = {
+  1:{tag:"Старт и инициатива",pos:"Заявляйте о новых проектах, запускайте тест новых продуктов и меняйте позиционирование.",fin:"Выделите бюджет на тесты рекламы, но не сливайте все средства в один канал.",risk:"Импульсивные траты и попытка сделать всё самостоятельно без делегирования."},
+  2:{tag:"Партнерство и диалог",pos:"Идеально для совместных эфиров, коллабораций и сделок через личное общение.",fin:"Доход зависит от умения договариваться. Держите финансовую подушку безопасности.",risk:"Сомнения в себе и зависимость от чужого мнения при принятии решений."},
+  3:{tag:"Публичность и продажи",pos:"Максимальная видимость! Выходите в клипы и сторис, пишите экспертные посты.",fin:"Отличный месяц для прогревов и продаж флагманских продуктов.",risk:"Расфокус: схватиться за 5 идей сразу и не довести ни одну до кассы."},
+  4:{tag:"Система и порядок",pos:"Транслируйте надежность, твердые факты, цифры и кейсы клиентов.",fin:"Считайте маржинальность, оптимизируйте расходы, налоги и таблицы.",risk:"Выгорание от рутины и страх внедрять новые инструменты."},
+  5:{tag:"Масштаб и перемены",pos:"Добавьте дерзости и новизны, расскажите о трансформациях в бизнесе.",fin:"Неожиданные финансовые возможности, рост трафика и охватов.",risk:"Хаос в расписании и срыв дедлайнов из-за резкой смены планов."},
+  6:{tag:"Высокий чек и сервис",pos:"Позиционирование через заботу, эстетику и премиальный уровень сервиса.",fin:"Продажи по теплой базе и повторные сделки. Удачный момент для повышения цен.",risk:"Попытка угодить всем клиентам в ущерб собственной прибыли и границам."},
+  7:{tag:"Стратегия и аналитика",pos:"Позиция глубокого аналитика. Меньше суеты — больше авторских разборов.",fin:"Лучшая инвестиция месяца — в аудит бизнеса и собственные компетенции.",risk:"Закрытость: если совсем пропасть из инфополя, упадут охваты."},
+  8:{tag:"Денежный пик",pos:"Транслируйте масштаб и лидерство, ведите переговоры с сильными игроками на равных.",fin:"Один из самых денежных периодов года. Фокус на крупных чеках и B2B-сделках.",risk:"Жесткость в переговорах и переоценка своих ресурсов."},
+  9:{tag:"Обновление и итоги",pos:"Подводите итоги и готовите аудиторию к обновлению линейки продуктов.",fin:"Соберите дебиторку, закройте невыгодные подписки и старые проекты.",risk:"Ностальгия по старым методам работы, которые уже не приносят прибыль."}
+};
+
+let mIdx = 0, pYear = 8, currentCurve = [], isZoomed = false;
+
+window.onload = async () => {
+  if (window.vkBridge) {
+    vkBridge.send('VKWebAppInit');
+    try {
+      const u = await vkBridge.send('VKWebAppGetUserInfo');
+      if (u.first_name && !localStorage.getItem("un27")) {
+        document.getElementById("uname").value = u.first_name;
+      }
+      if (u.bdate && u.bdate.split('.').length === 3 && !localStorage.getItem("bd27")) {
+        const [d, m, y] = u.bdate.split('.');
+        document.getElementById("bdate").value = `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+      }
+    } catch(e) {}
+  }
+
+  if (localStorage.getItem("ok27") === "1") {
+    document.getElementById("paywall").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  }
+  if (localStorage.getItem("un27")) document.getElementById("uname").value = localStorage.getItem("un27");
+  if (localStorage.getItem("bd27")) document.getElementById("bdate").value = localStorage.getItem("bd27");
+  calc();
+};
+
+function unlock() {
+  const v = document.getElementById("code-in").value.trim().toUpperCase();
+  if (CODES.includes(v)) {
+    localStorage.setItem("ok27", "1");
+    document.getElementById("paywall").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    calc();
+  } else {
+    document.getElementById("err").style.display = "block";
+  }
+}
+
+function red(n) { while(n > 9) n = String(n).split('').reduce((a,b)=>a+ +b, 0); return n || 9; }
+
+function zodiac(d, m) {
+  const s = [
+    ["Козерог","Земля",1,19],["Водолей","Воздух",2,18],["Рыбы","Вода",3,20],["Овен","Огонь",4,19],
+    ["Телец","Земля",5,20],["Близнецы","Воздух",6,20],["Рак","Вода",7,22],["Лев","Огонь",8,22],
+    ["Дева","Земля",9,22],["Весы","Воздух",10,22],["Скорпион","Вода",11,21],["Стрелец","Огонь",12,21],["Козерог","Земля",12,31]
+  ];
+  for (let x of s) if (m < x[2] || (m === x[2] && d <= x[3])) return x;
+  return s[0];
+}
+
+function calc() {
+  const name = document.getElementById("uname").value || "Предприниматель";
+  const bd = document.getElementById("bdate").value;
+  if (!bd) return;
+  localStorage.setItem("un27", name);
+  localStorage.setItem("bd27", bd);
+
+  const [y, m, d] = bd.split('-').map(Number);
+  pYear = red(d + m + 2027);
+  const z = zodiac(d, m);
+
+  document.getElementById("z-badge").innerText = "Знак: " + z[0];
+  document.getElementById("e-badge").innerText = "Стихия: " + z[1];
+  document.getElementById("y-badge").innerText = "Личный год: " + pYear;
+  document.getElementById("g-title").innerText = name + ": " + YEARS[pYear].t;
+  document.getElementById("y-sum").innerText = YEARS[pYear].d;
+  document.getElementById("y-motto").innerText = YEARS[pYear].m[(d + m) % 2];
+
+  const shift = (d + m) % 12;
+  const base = YEARS[pYear].c;
+  currentCurve = base.map((_, i) => {
+    const val = base[(i + shift) % 12];
+    const elMod = (z[1] === "Огонь" && i % 2 === 0) ? 4 : (z[1] === "Земля" && i % 2 === 1) ? 4 : (z[1] === "Воздух" && i % 3 === 0) ? 5 : 0;
+    return Math.min(99, Math.max(52, val + elMod));
+  });
+
+  let maxVal = -1, maxIdx = 0;
+  currentCurve.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxIdx = i; } });
+  document.getElementById("peak-info").innerText = `Пик года: ${MONTHS[maxIdx]} (${maxVal}%) • Выбран: ${MONTHS[mIdx]} (${currentCurve[mIdx]}%)`;
+
+  drawChart();
+  selMonth(mIdx);
+}
+
+function toggleZoom() {
+  isZoomed = !isZoomed;
+  const btn = document.getElementById("zoom-btn");
+  btn.innerText = isZoomed ? "📊 Показать весь год" : "🔍 Приблизить месяц";
+  btn.classList.toggle("active", isZoomed);
+  drawChart();
+}
+
+function drawChart() {
+  const box = document.getElementById("chart-box");
+  let start = 0, end = 11;
+  if (isZoomed) {
+    start = Math.max(0, mIdx - 2);
+    end = Math.min(11, start + 4);
+    if (end - start < 4) start = Math.max(0, end - 4);
+  }
+
+  const pts = [];
+  for (let i = start; i <= end; i++) pts.push({ idx: i, val: currentCurve[i], lbl: MONTHS[i].slice(0,3) });
+
+  const W = 640, H = 200, padL = 36, padR = 24, padT = 24, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const stepX = pts.length > 1 ? plotW / (pts.length - 1) : plotW;
+
+  const coords = pts.map((p, k) => {
+    const x = padL + k * stepX;
+    const y = padT + plotH - ((p.val - 45) / 55) * plotH;
+    return { ...p, x, y };
+  });
+
+  const poly = coords.map(c => `${c.x},${c.y}`).join(" ");
+  const area = `${coords[0].x},${padT+plotH} ${poly} ${coords[coords.length-1].x},${padT+plotH}`;
+
+  let gridHtml = "";
+  [50, 75, 100].forEach(g => {
+    const gy = padT + plotH - ((g - 45) / 55) * plotH;
+    gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#EAE5DC" stroke-dasharray="4"/>`;
+    gridHtml += `<text x="6" y="${gy+4}" font-size="11" fill="#8C8585">${g}%</text>`;
+  });
+
+  let dotsHtml = "";
+  coords.forEach(c => {
+    const isSel = c.idx === mIdx;
+    const r = isSel ? 8 : 5;
+    const fill = isSel ? "#C59B5F" : "#6D2E3B";
+    dotsHtml += `<g style="cursor:pointer" onclick="selMonth(${c.idx})">
+      <circle cx="${c.x}" cy="${c.y}" r="${r+6}" fill="transparent"/>
+      <circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="2"/>
+      <text x="${c.x}" y="${c.y - 11}" text-anchor="middle" font-size="${isSel?13:11}" font-weight="${isSel?'bold':'normal'}" fill="${isSel?'#6D2E3B':'#555'}">${c.val}%</text>
+      <text x="${c.x}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="${isSel?'bold':'normal'}" fill="${isSel?'#6D2E3B':'#787171'}">${c.lbl}</text>
+    </g>`;
+  });
+
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    ${gridHtml}
+    <polygon points="${area}" fill="rgba(109,46,59,0.12)"/>
+    <polyline points="${poly}" fill="none" stroke="#6D2E3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dotsHtml}
+  </svg>`;
+}
+
+function getAllTasks() {
+  try { return JSON.parse(localStorage.getItem("tasks27") || "{}"); } catch(e) { return {}; }
+}
+
+function selMonth(idx) {
+  mIdx = idx;
+  const allT = getAllTasks();
+  const nav = document.getElementById("m-nav");
+  nav.innerHTML = "";
+  MONTHS.forEach((m, i) => {
+    const b = document.createElement("button");
+    const hasT = allT[i] && allT[i].length > 0;
+    b.className = "m-btn" + (i === idx ? " active" : "") + (hasT ? " has-tasks" : "");
+    b.innerText = m;
+    b.onclick = () => selMonth(i);
+    nav.appendChild(b);
+  });
+
+  const pm = red(pYear + idx + 1);
+  const f = M_DATA[pm];
+  document.getElementById("m-title").innerText = `${MONTHS[idx]} 2027 (${currentCurve[idx]}%) — ${f.tag}`;
+  document.getElementById("task-m-name").innerText = MONTHS[idx];
+  document.getElementById("c-pos").innerText = f.pos;
+  document.getElementById("c-fin").innerText = f.fin;
+  document.getElementById("c-risk").innerText = f.risk;
+
+  let maxVal = -1, maxIdx = 0;
+  currentCurve.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxIdx = i; } });
+  document.getElementById("peak-info").innerText = `Пик года: ${MONTHS[maxIdx]} (${maxVal}%) • Выбран: ${MONTHS[mIdx]} (${currentCurve[mIdx]}%)`;
+
+  document.getElementById("task-feedback").style.display = "none";
+  drawChart();
+  renderTasks();
+  renderRoadmap();
+}
+
+function addTask() {
+  const inp = document.getElementById("new-task-txt");
+  const cat = document.getElementById("new-task-cat").value;
+  const txt = inp.value.trim();
+  if (!txt) return;
+
+  const all = getAllTasks();
+  if (!all[mIdx]) all[mIdx] = [];
+  all[mIdx].push({ id: Date.now(), txt, cat, done: false });
+  localStorage.setItem("tasks27", JSON.stringify(all));
+  inp.value = "";
+
+  const pm = red(pYear + mIdx + 1);
+  const fb = document.getElementById("task-feedback");
+  fb.style.display = "block";
+  fb.innerHTML = `✓ <b>Ваши цели и задачи на ${MONTHS[mIdx]} записаны и разложены по направлениям!</b> Следуйте чётко по этому плану в рамках энергии «${M_DATA[pm].tag}» — тогда ваш график денежной ёмкости (${currentCurve[mIdx]}%) отработает максимально точно.`;
+
+  selMonth(mIdx);
+}
+
+function toggleTask(id) {
+  const all = getAllTasks();
+  if (!all[mIdx]) return;
+  all[mIdx] = all[mIdx].map(t => t.id === id ? { ...t, done: !t.done } : t);
+  localStorage.setItem("tasks27", JSON.stringify(all));
+  renderTasks();
+  renderRoadmap();
+}
+
+function delTask(id) {
+  const all = getAllTasks();
+  if (!all[mIdx]) return;
+  all[mIdx] = all[mIdx].filter(t => t.id !== id);
+  localStorage.setItem("tasks27", JSON.stringify(all));
+  selMonth(mIdx);
+}
+
+function renderTasks() {
+  const box = document.getElementById("tasks-container");
+  const list = getAllTasks()[mIdx] || [];
+  if (list.length === 0) {
+    box.innerHTML = `<p style="font-size:13px;color:var(--muted);margin-top:10px">Пока нет записанных целей на ${MONTHS[mIdx]}. Добавьте первую задачу выше.</p>`;
+    return;
+  }
+
+  const cats = { fin: "💰 Финансы и доход", pos: "🎯 Проявленность и бренд", sys: "🛡️ Система и защита от рисков" };
+  let html = "";
+  Object.keys(cats).forEach(k => {
+    const items = list.filter(t => t.cat === k);
+    if (items.length > 0) {
+      html += `<div class="task-group"><div class="tg-title">${cats[k]}</div>`;
+      items.forEach(t => {
+        html += `<div class="task-item ${t.done?'done':''}">
+          <div class="task-left" onclick="toggleTask(${t.id})">
+            <input type="checkbox" ${t.done?'checked':''} style="width:18px;height:18px;accent-color:var(--brand)">
+            <span>${t.txt}</span>
+          </div>
+          <button class="del-btn" onclick="delTask(${t.id})">×</button>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+  });
+  box.innerHTML = html;
+}
+
+function renderRoadmap() {
+  const box = document.getElementById("roadmap-list");
+  const all = getAllTasks();
+  let html = "", count = 0;
+  MONTHS.forEach((m, i) => {
+    const list = all[i] || [];
+    if (list.length > 0) {
+      count++;
+      const doneCnt = list.filter(t => t.done).length;
+      html += `<div class="roadmap-row" onclick="selMonth(${i})">
+        <div><b>${m} 2027</b> <span style="color:var(--muted);font-size:12px">(${currentCurve[i]}%)</span></div>
+        <div style="color:var(--brand);font-weight:600">Выполнено: ${doneCnt} из ${list.length} →</div>
+      </div>`;
+    }
+  });
+  box.innerHTML = count > 0 ? html : `<p style="font-size:13px;color:var(--muted)">Когда вы запишете задачи в любом месяце, здесь появится ваш годовой маршрут.</p>`;
+}
+</script>
+</body>
+</html>
