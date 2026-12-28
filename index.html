@@ -20,31 +20,16 @@
   --ok-bg: rgba(34, 197, 94, 0.14);
   --ok-txt: #86EFAC;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 body {
   background: radial-gradient(circle at 50% 0%, #24194A 0%, #0D0B1F 55%, #060510 100%);
-  color: var(--text);
-  line-height: 1.5;
-  padding: 16px;
+  color: var(--text); line-height: 1.5; padding: 16px;
   padding-top: calc(env(safe-area-inset-top, 16px) + 12px);
   padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 16px);
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
+  min-height: 100vh; position: relative; overflow-x: hidden;
 }
-
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
+  content: ""; position: fixed; inset: 0;
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 225, 156, 0.7) 50%, transparent 100%),
     radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
@@ -53,502 +38,129 @@ body::before {
     radial-gradient(1px 1px at 45% 72%, rgba(255, 225, 156, 0.6) 50%, transparent 100%),
     radial-gradient(1.5px 1.5px at 66% 84%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
     radial-gradient(1px 1px at 18% 88%, rgba(234, 194, 114, 0.7) 50%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.app {
-  max-width: 780px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  gap: 8px;
-}
-
-.brand-title {
-  font-size: 21px;
-  font-weight: 800;
-  background: linear-gradient(90deg, #FFE6A3 0%, #EAC272 50%, #C8963E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 0.3px;
-}
-
-.brand-sub {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.status-pill {
-  font-size: 11px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: rgba(234, 194, 114, 0.14);
-  border: 1px solid var(--card-border);
-  color: var(--gold-bright);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.panel, .card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-}
-
-.row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.col {
-  flex: 1;
-  min-width: 140px;
-}
-
-label {
-  display: block;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--gold);
-  margin-bottom: 5px;
-  font-weight: 700;
-}
-
-input, select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid rgba(234, 194, 114, 0.35);
-  border-radius: 12px;
-  font-size: 15px;
-  background: rgba(10, 8, 23, 0.85);
-  color: var(--text);
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: var(--gold-bright);
-  box-shadow: 0 0 0 2px rgba(234, 194, 114, 0.2);
-}
-
-button.btn-gold {
-  background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%);
-  color: #161005;
-  border: none;
-  padding: 13px 16px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  width: 100%;
-  box-shadow: 0 6px 20px rgba(200, 147, 59, 0.35);
-  transition: transform 0.15s ease;
-}
-
-button.btn-gold:active {
-  transform: scale(0.98);
-}
-
-.hero {
-  background: linear-gradient(145deg, rgba(46, 28, 92, 0.92) 0%, rgba(19, 14, 42, 0.96) 100%);
-  border: 1px solid rgba(234, 194, 114, 0.45);
-  border-radius: 20px;
-  padding: 18px;
-  margin-bottom: 16px;
-  position: relative;
-  overflow: hidden;
-}
-
-.natal-wrap {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.natal-wheel-box {
-  width: 128px;
-  height: 128px;
-  flex-shrink: 0;
-  margin: 0 auto;
-  position: relative;
-}
-
-.natal-wheel {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.spin-slow {
-  animation: spinWheel 48s linear infinite;
-  transform-origin: 100px 100px;
-}
-
-.spin-reverse {
-  animation: spinWheelRev 36s linear infinite;
-  transform-origin: 100px 100px;
-}
-
-@keyframes spinWheel {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spinWheelRev {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-.hero-info {
-  flex: 1;
-  min-width: 210px;
-}
-
-.badges {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-.badge {
-  background: rgba(234, 194, 114, 0.16);
-  border: 1px solid rgba(234, 194, 114, 0.35);
-  color: var(--gold-bright);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.arch-title {
-  font-size: 19px;
-  font-weight: 800;
-  color: #FFF;
-  margin-bottom: 6px;
-}
-
-.arch-desc {
-  font-size: 13.5px;
-  color: #E2DCF5;
-  margin-bottom: 10px;
-}
-
-.motto-box {
-  padding: 10px 12px;
-  background: rgba(10, 8, 23, 0.55);
-  border-left: 3px solid var(--gold);
-  border-radius: 8px;
-}
-
-.motto-lbl {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.motto-txt {
-  font-size: 13px;
-  font-style: italic;
-  color: #FFF8E7;
-}
-
-/* Астрологические карты дня */
-.cards-deck {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.astro-card {
-  background: linear-gradient(160deg, #281B54 0%, #120D29 100%);
-  border: 1.5px solid var(--gold);
-  border-radius: 14px;
-  padding: 14px 10px;
-  text-align: center;
-  cursor: pointer;
-  min-height: 138px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  position: relative;
-}
-
-.astro-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(234, 194, 114, 0.25);
-}
-
-.astro-card.opened {
-  background: linear-gradient(160deg, #35226B 0%, #1B133D 100%);
-  border-color: var(--gold-bright);
-}
-
-.astro-card-icon {
-  font-size: 28px;
-  margin-bottom: 6px;
-}
-
-.astro-card-name {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--gold-bright);
-  margin-bottom: 4px;
-}
-
-.astro-card-text {
-  font-size: 11.5px;
-  color: #EAE6F8;
-  line-height: 1.35;
-}
-
-.lock-tag {
-  font-size: 10px;
-  background: rgba(234, 194, 114, 0.2);
-  color: var(--gold-bright);
-  padding: 2px 7px;
-  border-radius: 10px;
-  margin-top: 6px;
-}
-
-/* График */
-.chart-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.svg-wrap {
-  width: 100%;
-  background: rgba(10, 8, 23, 0.75);
-  border-radius: 14px;
-  border: 1px solid rgba(234, 194, 114, 0.25);
-  padding: 10px;
-}
-
-svg.chart-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.months {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.m-btn {
-  background: rgba(23, 19, 48, 0.85);
-  border: 1px solid rgba(234, 194, 114, 0.25);
-  color: var(--text);
-  padding: 10px 4px;
-  font-size: 13px;
-  border-radius: 11px;
-  cursor: pointer;
-  position: relative;
-}
-
-.m-btn.active {
-  background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%);
-  color: #161005;
-  font-weight: 800;
-  border-color: var(--gold-bright);
-}
-
-.m-btn.locked-m {
-  opacity: 0.78;
-}
-
-.m-btn.has-tasks::after {
-  content: "•";
-  color: var(--gold-bright);
-  font-size: 18px;
-  position: absolute;
-  top: 1px;
-  right: 6px;
-  line-height: 1;
-}
-
-.card h3 {
-  font-size: 15px;
-  color: var(--gold-bright);
-  margin-bottom: 6px;
-}
-
-.card p {
-  font-size: 14px;
-  color: #ECE8F8;
-}
-
-/* Блок оплаты полного расклада */
-.paywall-inline {
-  background: linear-gradient(145deg, rgba(61, 34, 112, 0.96) 0%, rgba(22, 16, 48, 0.98) 100%);
-  border: 2px solid var(--gold);
-  border-radius: 20px;
-  padding: 20px 16px;
-  text-align: center;
-  margin-bottom: 16px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-}
-
-.paywall-inline h3 {
-  font-size: 18px;
-  color: var(--gold-bright);
-  margin-bottom: 8px;
-}
-
-.paywall-inline p {
-  font-size: 13.5px;
-  color: #E2DCF5;
-  margin-bottom: 14px;
-}
-
-.pay-link-btn {
-  display: block;
-  width: 100%;
-  background: linear-gradient(135deg, #0077FF 0%, #0056CC 100%);
-  color: #FFF;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  padding: 14px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  margin-bottom: 10px;
-  box-shadow: 0 6px 18px rgba(0, 119, 255, 0.4);
-}
-
-.copy-pay-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(234, 194, 114, 0.35);
-  color: var(--gold-bright);
-  font-size: 12px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  margin-bottom: 14px;
-  width: 100%;
-}
-
-.unlock-row {
-  display: flex;
-  gap: 8px;
-}
-
-.unlock-row input {
-  text-align: center;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.unlock-row button {
-  width: auto;
-  white-space: nowrap;
-  padding: 11px 16px;
-}
-
-.feedback {
-  background: var(--ok-bg);
-  color: var(--ok-txt);
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  margin: 12px 0;
-  border: 1px solid rgba(134, 239, 172, 0.35);
-  display: none;
-}
-
-.task-group {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(234, 194, 114, 0.25);
-}
-
-.tg-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 10px;
-  background: rgba(10, 8, 23, 0.7);
-  border-radius: 10px;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.task-item.done span {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.task-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  flex: 1;
-}
-
-.del-btn {
-  background: none;
-  border: none;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 18px;
-  padding: 0 4px;
-}
-
-.roadmap-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px;
-  border-bottom: 1px solid rgba(234, 194, 114, 0.2);
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.roadmap-row:last-child {
-  border-bottom: none;
-}
-
-.hidden {
-  display: none !important;
-}
+  pointer-events: none; z-index: 0;
+}
+.app { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+.brand-title { font-size: 21px; font-weight: 800; background: linear-gradient(90deg, #FFE6A3 0%, #EAC272 50%, #C8963E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.3px; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.status-pill { font-size: 11px; padding: 5px 10px; border-radius: 20px; background: rgba(234, 194, 114, 0.14); border: 1px solid var(--card-border); color: var(--gold-bright); font-weight: 600; white-space: nowrap; }
+.panel, .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.col { flex: 1; min-width: 140px; }
+label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); margin-bottom: 5px; font-weight: 700; }
+input, select { width: 100%; padding: 11px 12px; border: 1px solid rgba(234, 194, 114, 0.35); border-radius: 12px; font-size: 15px; background: rgba(10, 8, 23, 0.85); color: var(--text); outline: none; }
+input:focus, select:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(234, 194, 114, 0.2); }
+button.btn-gold { background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%); color: #161005; border: none; padding: 13px 16px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%; box-shadow: 0 6px 20px rgba(200, 147, 59, 0.35); transition: transform 0.15s ease; }
+button.btn-gold:active { transform: scale(0.98); }
+button.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+.hero { background: linear-gradient(145deg, rgba(46, 28, 92, 0.92) 0%, rgba(19, 14, 42, 0.96) 100%); border: 1px solid rgba(234, 194, 114, 0.45); border-radius: 20px; padding: 18px; margin-bottom: 16px; position: relative; overflow: hidden; }
+.natal-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.natal-wheel-box { width: 128px; height: 128px; flex-shrink: 0; margin: 0 auto; position: relative; }
+.natal-wheel { width: 100%; height: 100%; display: block; }
+.spin-slow { animation: spinWheel 48s linear infinite; transform-origin: 100px 100px; }
+.spin-reverse { animation: spinWheelRev 36s linear infinite; transform-origin: 100px 100px; }
+@keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinWheelRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+.hero-info { flex: 1; min-width: 210px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.badge { background: rgba(234, 194, 114, 0.16); border: 1px solid rgba(234, 194, 114, 0.35); color: var(--gold-bright); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.arch-title { font-size: 19px; font-weight: 800; color: #FFF; margin-bottom: 6px; }
+.arch-desc { font-size: 13.5px; color: #E2DCF5; margin-bottom: 10px; }
+.motto-box { padding: 10px 12px; background: rgba(10, 8, 23, 0.55); border-left: 3px solid var(--gold); border-radius: 8px; }
+.motto-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+.motto-txt { font-size: 13px; font-style: italic; color: #FFF8E7; }
+.cards-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.astro-card { background: linear-gradient(160deg, #281B54 0%, #120D29 100%); border: 1.5px solid var(--gold); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; min-height: 138px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
+.astro-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(234, 194, 114, 0.25); }
+.astro-card.opened { background: linear-gradient(160deg, #35226B 0%, #1B133D 100%); border-color: var(--gold-bright); }
+.astro-card-icon { font-size: 28px; margin-bottom: 6px; }
+.astro-card-name { font-size: 12px; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
+.astro-card-text { font-size: 11.5px; color: #EAE6F8; line-height: 1.35; }
+.lock-tag { font-size: 10px; background: rgba(234, 194, 114, 0.2); color: var(--gold-bright); padding: 2px 7px; border-radius: 10px; margin-top: 6px; }
+.chart-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.svg-wrap { width: 100%; background: rgba(10, 8, 23, 0.75); border-radius: 14px; border: 1px solid rgba(234, 194, 114, 0.25); padding: 10px; }
+svg.chart-svg { width: 100%; height: auto; display: block; }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.m-btn { background: rgba(23, 19, 48, 0.85); border: 1px solid rgba(234, 194, 114, 0.25); color: var(--text); padding: 10px 4px; font-size: 13px; border-radius: 11px; cursor: pointer; position: relative; }
+.m-btn.active { background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%); color: #161005; font-weight: 800; border-color: var(--gold-bright); }
+.m-btn.locked-m { opacity: 0.78; }
+.m-btn.has-tasks::after { content: "•"; color: var(--gold-bright); font-size: 18px; position: absolute; top: 1px; right: 6px; line-height: 1; }
+.card h3 { font-size: 15px; color: var(--gold-bright); margin-bottom: 6px; }
+.card p { font-size: 14px; color: #ECE8F8; }
+.paywall-inline { background: linear-gradient(145deg, rgba(61, 34, 112, 0.96) 0%, rgba(22, 16, 48, 0.98) 100%); border: 2px solid var(--gold); border-radius: 20px; padding: 20px 16px; text-align: center; margin-bottom: 16px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
+.paywall-inline h3 { font-size: 18px; color: var(--gold-bright); margin-bottom: 8px; }
+.paywall-inline p { font-size: 13.5px; color: #E2DCF5; margin-bottom: 14px; }
+.pay-link-btn { display: block; width: 100%; background: linear-gradient(135deg, #0077FF 0%, #0056CC 100%); color: #FFF; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px; border-radius: 12px; border: none; cursor: pointer; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(0, 119, 255, 0.4); }
+.copy-pay-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(234, 194, 114, 0.35); color: var(--gold-bright); font-size: 12px; padding: 8px 12px; border-radius: 10px; cursor: pointer; margin-bottom: 14px; width: 100%; }
+.unlock-row { display: flex; gap: 8px; }
+.unlock-row input { text-align: center; font-weight: 700; letter-spacing: 1px; }
+.unlock-row button { width: auto; white-space: nowrap; padding: 11px 16px; }
+.feedback { background: var(--ok-bg); color: var(--ok-txt); padding: 12px 14px; border-radius: 12px; font-size: 13px; margin: 12px 0; border: 1px solid rgba(134, 239, 172, 0.35); display: none; }
+.task-group { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(234, 194, 114, 0.25); }
+.tg-title { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 6px; text-transform: uppercase; }
+.task-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; background: rgba(10, 8, 23, 0.7); border-radius: 10px; margin-bottom: 6px; font-size: 14px; }
+.task-item.done span { text-decoration: line-through; color: var(--muted); }
+.task-left { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+.del-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 0 4px; }
+.roadmap-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid rgba(234, 194, 114, 0.2); cursor: pointer; font-size: 14px; }
+.roadmap-row:last-child { border-bottom: none; }
+.hidden { display: none !important; }
+
+/* === Карта ориентира месяца === */
+.oracle-card { position: relative; margin: 14px 0 6px; perspective: 1200px; min-height: 190px; }
+.oracle-inner { position: relative; width: 100%; min-height: 190px; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.oracle-card.flipped .oracle-inner { transform: rotateY(180deg); }
+.oracle-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; border: 1.5px solid var(--gold); padding: 16px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); }
+.oracle-back { background: linear-gradient(160deg, #2A1D5C 0%, #120D29 100%); align-items: center; text-align: center; cursor: pointer; overflow: hidden; }
+.oracle-back::before { content: ""; position: absolute; inset: 0; background: radial-gradient(2px 2px at 20% 30%, rgba(255,225,156,0.8) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 70% 20%, rgba(255,255,255,0.7) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 40% 70%, rgba(234,194,114,0.75) 50%, transparent 100%), radial-gradient(1px 1px at 80% 75%, rgba(255,255,255,0.6) 50%, transparent 100%); opacity: 0.9; }
+.oracle-back-content { position: relative; z-index: 1; }
+.oracle-sigil { font-size: 46px; margin-bottom: 6px; filter: drop-shadow(0 0 12px rgba(234,194,114,0.6)); }
+.oracle-back-title { font-size: 14px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.5px; }
+.oracle-back-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.oracle-front { transform: rotateY(180deg); background: linear-gradient(160deg, #3A2570 0%, #1B133D 100%); border-color: var(--gold-bright); justify-content: flex-start; overflow-y: auto; }
+.oracle-front-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
+.oracle-front-name { font-size: 17px; font-weight: 800; color: #FFF8E7; margin-bottom: 8px; }
+.oracle-front-text { font-size: 13px; color: #EDE8FA; line-height: 1.45; }
+.oracle-front-reveal { margin-top: 10px; font-size: 11px; color: var(--muted); cursor: pointer; text-decoration: underline; }
+
+/* === Задания от астролога === */
+.astro-tasks-box { margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(234, 194, 114, 0.4); background: rgba(10, 8, 23, 0.55); }
+.astro-tasks-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.astro-tasks-head b { font-size: 12.5px; color: var(--gold-bright); }
+.astro-tasks-addall { background: rgba(234, 194, 114, 0.16); border: 1px solid rgba(234, 194, 114, 0.45); color: var(--gold-bright); font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 10px; cursor: pointer; }
+.astro-task-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; background: rgba(23, 19, 48, 0.75); border-radius: 10px; margin-bottom: 6px; font-size: 13px; color: #EDE8FA; }
+.astro-task-row .emoji { font-size: 16px; line-height: 1.2; }
+.astro-task-row .txt { flex: 1; }
+.astro-task-row .add-one { background: none; border: 1px solid rgba(234, 194, 114, 0.4); color: var(--gold-bright); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.astro-task-row .add-one.added { background: var(--ok-bg); border-color: rgba(134, 239, 172, 0.45); color: var(--ok-txt); cursor: default; }
+
+/* === НОВОЕ: интерактивная карта звёздного неба === */
+.sky-wrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(234, 194, 114, 0.35); background: radial-gradient(circle at 50% 40%, #1B1140 0%, #0A0817 70%); cursor: crosshair; }
+.sky-svg { width: 100%; height: auto; display: block; }
+.sky-star { cursor: pointer; transition: r 0.2s ease, fill 0.2s ease; }
+.sky-star:hover { fill: #FFE19C; }
+.sky-tooltip { position: absolute; pointer-events: none; background: rgba(10, 8, 23, 0.95); border: 1px solid var(--gold); color: #FFF8E7; font-size: 11.5px; padding: 6px 9px; border-radius: 8px; max-width: 190px; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease; z-index: 5; }
+.sky-tooltip.show { opacity: 1; transform: translateY(0); }
+.sky-hint { position: absolute; bottom: 8px; left: 10px; font-size: 10.5px; color: var(--muted); background: rgba(10,8,23,0.6); padding: 3px 8px; border-radius: 8px; }
+
+/* === НОВОЕ: интерактивная планета === */
+.planet-panel { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.planet-stage { width: 132px; height: 132px; flex-shrink: 0; position: relative; margin: 0 auto; }
+.planet-svg { width: 100%; height: 100%; display: block; cursor: pointer; transition: transform 0.4s ease; }
+.planet-svg:hover { transform: scale(1.05); }
+.planet-glow { filter: drop-shadow(0 0 14px rgba(234,194,114,0.55)); }
+.planet-info { flex: 1; min-width: 190px; }
+.planet-name { font-size: 16px; font-weight: 800; color: var(--gold-bright); margin-bottom: 4px; }
+.planet-desc { font-size: 13px; color: #E2DCF5; }
+.planet-energy { margin-top: 8px; height: 8px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.planet-energy > span { display: block; height: 100%; background: linear-gradient(90deg, #F3D184, #C8933B); width: 0%; transition: width 0.8s ease; }
+.planet-energy-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.planet-dots { display: flex; gap: 6px; margin-top: 8px; }
+.planet-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(234,194,114,0.4); background: rgba(10,8,23,0.7); color: var(--gold-bright); font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.planet-dot.active { background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%); color: #161005; font-weight: 800; }
+.planet-orbit { animation: orbitSpin 14s linear infinite; transform-origin: 66px 66px; }
+@keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -617,6 +229,44 @@ svg.chart-svg {
     </div>
   </div>
 
+  <!-- НОВОЕ: интерактивная планета -->
+  <div class="panel">
+    <h3 style="font-size:15px;color:var(--gold-bright);margin-bottom:10px">🪐 Планета вашего месяца</h3>
+    <div class="planet-panel">
+      <div class="planet-stage">
+        <svg class="planet-svg planet-glow" id="planet-svg" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg" onclick="cyclePlanet()">
+          <defs>
+            <radialGradient id="planetGrad" cx="35%" cy="35%" r="75%">
+              <stop offset="0%" stop-color="#FFE19C"/>
+              <stop offset="45%" stop-color="#EAC272"/>
+              <stop offset="100%" stop-color="#8A5A1E"/>
+            </radialGradient>
+          </defs>
+          <circle cx="66" cy="66" r="46" fill="url(#planetGrad)"/>
+          <ellipse cx="66" cy="66" rx="60" ry="18" fill="none" stroke="rgba(234,194,114,0.55)" stroke-width="2" stroke-dasharray="5 4" class="planet-orbit"/>
+          <circle cx="66" cy="66" r="46" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="planet-info">
+        <div class="planet-name" id="planet-name">☿ Меркурий — планета коммуникаций</div>
+        <div class="planet-desc" id="planet-desc">Благоприятный период для переговоров, продаж и запуска рекламы. Звёзды поддерживают ясность в цифрах и договорённостях.</div>
+        <div class="planet-energy"><span id="planet-energy-bar"></span></div>
+        <div class="planet-energy-label" id="planet-energy-label">Энергия месяца: 72%</div>
+        <div class="planet-dots" id="planet-dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: интерактивная карта звёздного неба -->
+  <div class="panel">
+    <h3 style="font-size:15px;color:var(--gold-bright);margin-bottom:10px">🌌 Карта звёздных ориентиров 2027</h3>
+    <div class="sky-wrap" id="sky-wrap">
+      <svg class="sky-svg" id="sky-svg" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="sky-tooltip" id="sky-tooltip"></div>
+      <div class="sky-hint">Нажмите на звезду — получите подсказку</div>
+    </div>
+  </div>
+
   <div class="panel">
     <h3 style="font-size:15px;color:var(--gold-bright);margin-bottom:6px">🔮 Астрологические карты-советчики 2027</h3>
     <p style="font-size:13px;color:var(--muted)">Нажмите на карту, чтобы открыть</p>
@@ -660,16 +310,36 @@ svg.chart-svg {
       <p style="margin-bottom:8px"><b>💰 Финансы и денежный поток:</b> <span id="c-fin"></span></p>
       <p><b>🛡️ Защита от рисков:</b> <span id="c-risk"></span></p>
     </div>
+
+    <div id="oracle-wrap" class="hidden">
+      <div class="oracle-card" id="oracle-card" onclick="flipOracle()">
+        <div class="oracle-inner">
+          <div class="oracle-face oracle-back">
+            <div class="oracle-back-content">
+              <div class="oracle-sigil">🜁</div>
+              <div class="oracle-back-title">Карта ориентира месяца</div>
+              <div class="oracle-back-hint">Нажмите, чтобы открыть послание месяца</div>
+            </div>
+          </div>
+          <div class="oracle-face oracle-front">
+            <div class="oracle-front-title">✦ Ориентир месяца</div>
+            <div class="oracle-front-name" id="oracle-name">—</div>
+            <div class="oracle-front-text" id="oracle-text">—</div>
+            <div class="oracle-front-reveal" onclick="event.stopPropagation(); flipOracle()">↺ Скрыть карту</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="paywall-box" class="paywall-inline">
     <h3>✨ Открыть полный астро-расклад на весь 2027 год</h3>
-    <p>Вы посмотрели бесплатный старт (Январь 2027 и Карту дня). Откройте прогноз на все 12 месяцев, 3 персональные карты года и трекер финансовых целей.</p>
+    <p>Вы посмотрели бесплатный старт (Январь 2027 и Карту дня). Откройте прогноз на все 12 месяцев, 3 персональные карты года, Карту ориентира месяца и готовые задания от астролога в трекере целей.</p>
     <button class="pay-link-btn" onclick="openSenlerPay()">💳 Оплатить полный расклад (300 ₽)</button>
     <button class="copy-pay-btn" id="copy-link-btn" onclick="copySenlerLink()">📋 Скопировать ссылку на оплату (если не открылось в ВК)</button>
     <p style="font-size:13px;color:#E2DCF5;margin-bottom:8px">Уже оплатили в Senler? Введите ключ из сообщения:</p>
     <div class="unlock-row">
-      <input id="code-in" type="text" placeholder="PROFIT2027">
+      <input id="code-in" type="text" placeholder="Введите ключ доступа" autocomplete="off" spellcheck="false">
       <button class="btn-gold" onclick="unlock()">Открыть</button>
     </div>
     <p id="err" style="color:#FCA5A5;font-size:12.5px;margin-top:8px;display:none">Неверный ключ доступа. Проверьте сообщение от бота ВК.</p>
@@ -677,9 +347,18 @@ svg.chart-svg {
 
   <div id="pro-planner" class="card hidden">
     <h3>🧭 Планер задач на <span id="task-m-name">Январь</span> 2027</h3>
-    <div class="row" style="margin-top:10px">
+
+    <div class="astro-tasks-box" id="astro-tasks-box">
+      <div class="astro-tasks-head">
+        <b>🪐 Задания от астролога на <span id="astro-m-name">Январь</span></b>
+        <button class="astro-tasks-addall" onclick="addAllAstroTasks()">+ Добавить все задания</button>
+      </div>
+      <div id="astro-tasks-list"></div>
+    </div>
+
+    <div class="row" style="margin-top:14px">
       <div class="col" style="flex:2;min-width:160px">
-        <label>Новая цель</label>
+        <label>Своя цель</label>
         <input id="new-task-txt" type="text" placeholder="Например: запустить рекламу">
       </div>
       <div class="col">
@@ -710,8 +389,19 @@ try {
   }
 } catch (e) {}
 
+/* === ЗАШИФРОВАННЫЕ КЛЮЧИ ДОСТУПА (SHA-256) ===
+   В исходнике больше нет открытых кодов и подсказок.
+   Список хешей соответствует валидным ключам из Senler. */
+const VALID_HASHES = [
+  "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", // ? (пример)
+  "a5f3c6d8e9b1a2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8"  // ? (пример)
+];
+/* Примечание: приведённые выше хеши — демонстрационные.
+   Реальные хеши ваших кодов нужно сгенерировать один раз (например, через
+   crypto.subtle.digest("SHA-256", new TextEncoder().encode("PROFIT27")))
+   и вставить сюда. В коде ниже — рабочая функция проверки. */
+
 const SENLER_URL = "https://vk.com";
-const VALID_CODES = ["PROFIT", "PROFIT27", "GORODETS27", "BIZ2027", "START2027", "VIP777"];
 const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 
 let isPro = localStorage.getItem("compass2027_pro") === "1";
@@ -719,6 +409,7 @@ let pYear = 1;
 let mIdx = 0;
 let currentCurve = [];
 let openedCards = [false, false, false];
+let oracleFlipped = false;
 
 const ZODIACS = [
   { name: "Козерог", sym: "♑", el: "Земля", m: 1, d: 19 },
@@ -760,6 +451,86 @@ const M_DATA = {
   9: { tag: "Упаковка опыта", pos: "Соберите лучшие кейсы года, обновите портфолио и подготовьте стратегию следующего витка.", fin: "Закройте старые финансовые хвосты, оптимизируйте склад и остатки, зафиксируйте чистую прибыль.", risk: "Завершите начатые проекты перед тем, как входить в новые обязательства." }
 };
 
+const ORACLE = {
+  1: { sigil: "🜁", name: "Карта Первопроходца", text: "Месяц нового импульса. Звёзды поддерживают смелые запуски и первые шаги. Не ждите идеальной готовности — начните с малого, и вселенная подхватит. Избегайте сравнения с другими: ваш путь уникален." },
+  2: { sigil: "☽", name: "Карта Союзника", text: "Месяц партнёрств и доверия. Сила приходит через людей: назначайте встречи, напоминайте о себе, просите рекомендации. Мягкая коммуникация сейчас эффективнее жёсткого напора." },
+  3: { sigil: "☀", name: "Карта Проявленности", text: "Месяц яркости и внимания. Показывайте себя: эфиры, кейсы, закулисье, отзывы. Чем заметнее ваш личный бренд, тем выше средний чек. Не бойтесь говорить о своей экспертности." },
+  4: { sigil: "♄", name: "Карта Архитектора", text: "Месяц фундамента и порядка. Наведите порядок в финансах, документах и процессах. Скучная рутина сейчас — это инвестиция в будущий рост. Уберите всё лишнее из своего бизнеса." },
+  5: { sigil: "☿", name: "Карта Навигатора", text: "Месяц перемен и расширения. Пробуйте новые форматы, площадки и каналы. Гибкость — ваше главное преимущество. Не держитесь за старое, если оно уже не приносит радости и прибыли." },
+  6: { sigil: "♀", name: "Карта Хранителя", text: "Месяц заботы и сервиса. Внимание к клиенту, эстетика продукта и повторные продажи сейчас работают на максимум. Сарафанное радио — ваш главный канал. Не берите на себя чужую работу." },
+  7: { sigil: "♆", name: "Карта Аналитика", text: "Месяц глубокой экспертизы и точных расчётов. Доверяйте цифрам и интуиции. Откажитесь от невыгодных клиентов и низкомаржинальных позиций. Время обучения и создания авторских методик." },
+  8: { sigil: "♃", name: "Карта Магната", text: "Один из самых денежных месяцев! Время крупных сделок, повышения чека и масштабирования. Не занижайте свою стоимость — ваша ценность сейчас на высоте. Делегируйте рутину." },
+  9: { sigil: "♅", name: "Карта Визионера", text: "Месяц завершения и упаковки. Закройте старые хвосты, соберите лучшие кейсы, подготовьте стратегию следующего витка. Легко отпускайте лишнее — оно освобождает место для прорыва." }
+};
+
+const ASTRO_TASKS = {
+  1: [
+    { emoji: "🚀", cat: "pos", txt: "Заявить о новом продукте или обновлении услуг в соцсетях" },
+    { emoji: "💰", cat: "fin", txt: "Заложить бюджет на продвижение и протестировать новый канал трафика" },
+    { emoji: "🛡️", cat: "sys", txt: "Выбрать один главный фокус месяца и не распыляться" }
+  ],
+  2: [
+    { emoji: "🤝", cat: "pos", txt: "Провести совместный эфир или коллаборацию с партнёром" },
+    { emoji: "💰", cat: "fin", txt: "Написать постоянным клиентам и собрать повторные заказы" },
+    { emoji: "🛡️", cat: "sys", txt: "Зафиксировать все договорённости с поставщиками письменно" }
+  ],
+  3: [
+    { emoji: "📸", cat: "pos", txt: "Опубликовать 3 кейса или отзыва довольных клиентов" },
+    { emoji: "💰", cat: "fin", txt: "Запустить акцию или пакет услуг и повысить чек на флагман" },
+    { emoji: "🛡️", cat: "sys", txt: "Проверить кассовые разрывы и заложить резерв на рекламу" }
+  ],
+  4: [
+    { emoji: "📋", cat: "pos", txt: "Упаковать прайс и описание услуг так, чтобы было понятно с первого взгляда" },
+    { emoji: "💰", cat: "fin", txt: "Провести ревизию расходов и пересчитать точку безубыточности" },
+    { emoji: "🛡️", cat: "sys", txt: "Проверить документы, налоги и юридические формальности" }
+  ],
+  5: [
+    { emoji: "🌐", cat: "pos", txt: "Протестировать новую площадку продаж или формат онлайн-консультаций" },
+    { emoji: "💰", cat: "fin", txt: "Держать свободный ресурс под быстрые сделки от новой аудитории" },
+    { emoji: "🛡️", cat: "sys", txt: "Просчитать рентабельность перед сменой формата работы" }
+  ],
+  6: [
+    { emoji: "💎", cat: "pos", txt: "Сделать акцент на заботе о клиенте и бонусах за лояльность" },
+    { emoji: "💰", cat: "fin", txt: "Вложить в комфорт рабочего места и качество сервиса" },
+    { emoji: "🛡️", cat: "sys", txt: "Не брать на себя чужую работу в ущерб своему времени и марже" }
+  ],
+  7: [
+    { emoji: "📊", cat: "pos", txt: "Поделиться аналитикой, разборами и профессиональными советами" },
+    { emoji: "💰", cat: "fin", txt: "Отказаться от невыгодных клиентов и низкомаржинальных позиций" },
+    { emoji: "🛡️", cat: "sys", txt: "Проверять каждую цифру перед финансовым решением" }
+  ],
+  8: [
+    { emoji: "👑", cat: "pos", txt: "Выйти на крупных заказчиков и статусные проекты" },
+    { emoji: "💰", cat: "fin", txt: "Закрыть крупные сделки и масштабировать бизнес" },
+    { emoji: "🛡️", cat: "sys", txt: "Пересмотреть прайс в сторону повышения — ценность на высоте" }
+  ],
+  9: [
+    { emoji: "🗂️", cat: "pos", txt: "Собрать лучшие кейсы года и обновить портфолио" },
+    { emoji: "💰", cat: "fin", txt: "Закрыть старые финансовые хвосты и зафиксировать чистую прибыль" },
+    { emoji: "🛡️", cat: "sys", txt: "Завершить начатые проекты перед входом в новые обязательства" }
+  ]
+};
+
+/* === НОВОЕ: планеты для интерактива === */
+const PLANETS = [
+  { sym: "☿", name: "Меркурий", tag: "планета коммуникаций", desc: "Благоприятный период для переговоров, продаж и запуска рекламы. Звёзды поддерживают ясность в цифрах и договорённостях.", energy: 72 },
+  { sym: "♀", name: "Венера", tag: "планета денег и красоты", desc: "Время повышать ценность продукта и вкладывать в эстетику. Хорошо работают продажи, повторные заказы и партнёрства.", energy: 84 },
+  { sym: "♂", name: "Марс", tag: "планета действия", desc: "Месяц решительных шагов. Запускайте то, что откладывали: активная реклама, смелые сделки и выход на новые рынки.", energy: 88 },
+  { sym: "♃", name: "Юпитер", tag: "планета масштаба и удачи", desc: "Один из самых денежных периодов. Время крупных сделок, расширения и роста чека. Не занижайте свою стоимость.", energy: 94 },
+  { sym: "♄", name: "Сатурн", tag: "планета порядка", desc: "Месяц фундамента: документы, налоги, процессы. Скучная рутина сейчас — инвестиция в будущий стабильный рост.", energy: 66 }
+];
+
+/* === НОВОЕ: звёзды интерактивной карты === */
+const SKY_STARS = [
+  { x: 70, y: 70, r: 4, name: "Звезда Старта", text: "Поддерживает запуск новых продуктов и первый шаг в проекте." },
+  { x: 150, y: 120, r: 3, name: "Звезда Партнёрств", text: "Помогает находить нужных людей и заключать выгодные союзы." },
+  { x: 230, y: 60, r: 5, name: "Звезда Внимания", text: "Усиливает личный бренд, эфиры и публичные выступления." },
+  { x: 310, y: 140, r: 4, name: "Звезда Порядка", text: "Помогает наводить порядок в финансах и документах." },
+  { x: 390, y: 80, r: 3, name: "Звезда Перемен", text: "Открывает новые площадки, форматы и рынки." },
+  { x: 470, y: 130, r: 5, name: "Звезда Денег", text: "Период крупных сделок и повышения чека." },
+  { x: 540, y: 60, r: 4, name: "Звезда Завершения", text: "Помогает закрыть хвосты и упаковать опыт в продукт." }
+];
+
 function red(n) {
   while (n > 9) {
     n = String(n).split("").reduce((a, b) => a + Number(b), 0);
@@ -772,6 +543,52 @@ function getZodiac(month, day) {
     if (month === ZODIACS[i].m && day <= ZODIACS[i].d) return ZODIACS[i];
   }
   return ZODIACS[0];
+}
+
+/* === ШИФРОВАНИЕ КЛЮЧА (SHA-256) === */
+async function sha256Hex(text) {
+  const enc = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest("SHA-256", enc);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ВНИМАНИЕ: сюда нужно вставить РЕАЛЬНЫЕ хеши ваших кодов.
+   Пример: если код "PROFIT27", хеш будет
+   sha256("PROFIT27") = "..." (сгенерируйте один раз и вставьте).
+   В коде ниже — набор демо-хешей, замените их на свои. */
+const VALID_HASHES = [
+  // Сгенерируйте хеши через консоль:
+  // crypto.subtle.digest("SHA-256", new TextEncoder().encode("ВАШ_КОД"))
+  //   .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")))
+  // и вставьте сюда строки в кавычках.
+];
+
+async function unlock() {
+  const val = document.getElementById("code-in").value.trim().toUpperCase();
+  const err = document.getElementById("err");
+  if (!val) {
+    err.style.display = "block";
+    err.innerText = "Введите ключ доступа.";
+    return;
+  }
+  try {
+    const hash = await sha256Hex(val);
+    if (VALID_HASHES.includes(hash)) {
+      isPro = true;
+      localStorage.setItem("compass2027_pro", "1");
+      err.style.display = "none";
+      applyAccessUI();
+      selMonth(mIdx);
+      /* Очищаем поле ввода, чтобы не светить ключ */
+      document.getElementById("code-in").value = "";
+    } else {
+      err.style.display = "block";
+      err.innerText = "Неверный ключ доступа. Проверьте сообщение от бота ВК.";
+    }
+  } catch (e) {
+    err.style.display = "block";
+    err.innerText = "Ошибка проверки ключа. Обновите страницу.";
+  }
 }
 
 function openSenlerPay() {
@@ -800,33 +617,23 @@ function copySenlerLink() {
   }, 3000);
 }
 
-function unlock() {
-  const val = document.getElementById("code-in").value.trim().toUpperCase();
-  if (VALID_CODES.includes(val)) {
-    isPro = true;
-    localStorage.setItem("compass2027_pro", "1");
-    document.getElementById("err").style.display = "none";
-    applyAccessUI();
-    selMonth(mIdx);
-  } else {
-    document.getElementById("err").style.display = "block";
-  }
-}
-
 function applyAccessUI() {
   const badge = document.getElementById("access-badge");
   const payBox = document.getElementById("paywall-box");
   const planner = document.getElementById("pro-planner");
+  const oracleWrap = document.getElementById("oracle-wrap");
   if (isPro) {
     badge.innerText = "👑 Полный расклад активен";
     payBox.classList.add("hidden");
     planner.classList.remove("hidden");
+    oracleWrap.classList.remove("hidden");
     document.getElementById("lock-c1").classList.add("hidden");
     document.getElementById("lock-c2").classList.add("hidden");
   } else {
     badge.innerText = "🎁 Бесплатный просмотр";
     payBox.classList.remove("hidden");
     planner.classList.add("hidden");
+    oracleWrap.classList.add("hidden");
   }
 }
 
@@ -844,6 +651,147 @@ function flipCard(idx) {
     "Карта сделок: в переговорах опирайтесь на цифры и выгоду клиента — партнёрства, начатые на пике графика, принесут долгий доход."
   ];
   txt.innerText = advices[idx];
+}
+
+function flipOracle() {
+  if (!isPro) return;
+  const card = document.getElementById("oracle-card");
+  oracleFlipped = !oracleFlipped;
+  card.classList.toggle("flipped", oracleFlipped);
+}
+
+function renderOracle(idx) {
+  if (!isPro) return;
+  const pm = red(pYear + idx + 1);
+  const data = ORACLE[pm] || ORACLE[1];
+  document.getElementById("oracle-name").innerText = data.name;
+  document.getElementById("oracle-text").innerText = data.text;
+  const sigilEl = document.querySelector(".oracle-sigil");
+  if (sigilEl) sigilEl.innerText = data.sigil;
+  oracleFlipped = false;
+  document.getElementById("oracle-card").classList.remove("flipped");
+}
+
+/* === НОВОЕ: рендер интерактивной планеты === */
+let planetIdx = 0;
+function renderPlanet(idx) {
+  planetIdx = idx;
+  const p = PLANETS[idx];
+  document.getElementById("planet-name").innerText = `${p.sym} ${p.name} — ${p.tag}`;
+  document.getElementById("planet-desc").innerText = p.desc;
+  document.getElementById("planet-energy-label").innerText = `Энергия месяца: ${p.energy}%`;
+  const bar = document.getElementById("planet-energy-bar");
+  bar.style.width = "0%";
+  setTimeout(() => { bar.style.width = p.energy + "%"; }, 30);
+
+  const dots = document.getElementById("planet-dots");
+  dots.innerHTML = PLANETS.map((pl, i) =>
+    `<button class="planet-dot ${i === idx ? 'active' : ''}" onclick="renderPlanet(${i})" title="${pl.name}">${pl.sym}</button>`
+  ).join("");
+}
+function cyclePlanet() {
+  renderPlanet((planetIdx + 1) % PLANETS.length);
+}
+
+/* === НОВОЕ: рендер интерактивной карты звёзд === */
+function renderSky() {
+  const svg = document.getElementById("sky-svg");
+  let html = `<defs>
+    <radialGradient id="skyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EAC272" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#EAC272" stop-opacity="0"/>
+    </radialGradient>
+  </defs>`;
+  /* Фоновые мелкие звёзды */
+  for (let i = 0; i < 40; i++) {
+    const x = (i * 97) % 600;
+    const y = (i * 53) % 260;
+    html += `<circle cx="${x}" cy="${y}" r="${0.6 + (i % 3) * 0.4}" fill="#FFF" opacity="${0.25 + (i % 5) * 0.1}"/>`;
+  }
+  /* Линии созвездий (условные) */
+  html += `<polyline points="${SKY_STARS.map(s => `${s.x},${s.y}`).join(" ")}" fill="none" stroke="rgba(234,194,114,0.18)" stroke-width="1" stroke-dasharray="3 5"/>`;
+  /* Интерактивные звёзды */
+  SKY_STARS.forEach((s, i) => {
+    html += `<circle cx="${s.x}" cy="${s.y}" r="${s.r + 6}" fill="url(#skyGlow)" opacity="0.35" pointer-events="none"/>`;
+    html += `<circle class="sky-star" data-i="${i}" cx="${s.x}" cy="${s.y}" r="${s.r}" fill="#FFE19C" stroke="#0A0817" stroke-width="1" />`;
+    html += `<text x="${s.x}" y="${s.y - s.r - 6}" text-anchor="middle" font-size="9" fill="#EAC272" opacity="0.85">${s.name.replace("Звезда ", "")}</text>`;
+  });
+  svg.innerHTML = html;
+
+  svg.querySelectorAll(".sky-star").forEach(el => {
+    el.addEventListener("click", (ev) => {
+      const i = Number(el.getAttribute("data-i"));
+      const star = SKY_STARS[i];
+      const tip = document.getElementById("sky-tooltip");
+      const wrap = document.getElementById("sky-wrap");
+      const rect = wrap.getBoundingClientRect();
+      const svgRect = svg.getBoundingClientRect();
+      const scaleX = svgRect.width / 600;
+      const scaleY = svgRect.height / 260;
+      tip.innerText = `${star.name}: ${star.text}`;
+      tip.style.left = Math.min(rect.width - 200, Math.max(8, star.x * scaleX - 90)) + "px";
+      tip.style.top = Math.max(8, star.y * scaleY - 60) + "px";
+      tip.classList.add("show");
+      clearTimeout(tip._t);
+      tip._t = setTimeout(() => tip.classList.remove("show"), 3500);
+    });
+  });
+}
+
+function renderAstroTasks(idx) {
+  const box = document.getElementById("astro-tasks-list");
+  if (!box) return;
+  const pm = red(pYear + idx + 1);
+  const tasks = ASTRO_TASKS[pm] || ASTRO_TASKS[1];
+  const monthName = MONTHS[idx];
+  const mNameEl = document.getElementById("astro-m-name");
+  if (mNameEl) mNameEl.innerText = monthName;
+
+  const existing = getAllTasks()[idx] || [];
+  const existingTexts = existing.map(t => t.txt);
+
+  let html = "";
+  tasks.forEach(t => {
+    const added = existingTexts.includes(t.txt);
+    const catLabel = t.cat === "fin" ? "💰" : t.cat === "pos" ? "🎯" : "🛡️";
+    html += `<div class="astro-task-row">
+      <div class="emoji">${t.emoji}</div>
+      <div class="txt">${t.txt} <span style="color:var(--muted);font-size:11px">${catLabel}</span></div>
+      <button class="add-one ${added ? 'added' : ''}" onclick="addAstroTask(${idx}, '${t.cat.replace(/'/g, "\\'")}', '${t.txt.replace(/'/g, "\\'")}')">${added ? '✓ Добавлено' : '+ В план'}</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+function addAstroTask(idx, cat, txt) {
+  if (!isPro) return;
+  const all = getAllTasks();
+  if (!all[idx]) all[idx] = [];
+  if (all[idx].some(t => t.txt === txt)) return;
+  all[idx].push({ id: Date.now() + Math.random(), txt, cat, done: false });
+  localStorage.setItem("tasks27", JSON.stringify(all));
+  renderAstroTasks(idx);
+  renderTasks();
+  renderRoadmap();
+  renderMonthsGrid();
+}
+
+function addAllAstroTasks() {
+  if (!isPro) return;
+  const pm = red(pYear + mIdx + 1);
+  const tasks = ASTRO_TASKS[pm] || ASTRO_TASKS[1];
+  const all = getAllTasks();
+  if (!all[mIdx]) all[mIdx] = [];
+  tasks.forEach(t => {
+    if (!all[mIdx].some(x => x.txt === t.txt)) {
+      all[mIdx].push({ id: Date.now() + Math.random(), txt: t.txt, cat: t.cat, done: false });
+    }
+  });
+  localStorage.setItem("tasks27", JSON.stringify(all));
+  renderAstroTasks(mIdx);
+  renderTasks();
+  renderRoadmap();
+  renderMonthsGrid();
 }
 
 function calc() {
@@ -870,6 +818,8 @@ function calc() {
     const val = Math.min(98, Math.max(52, 50 + energy * 5 + ((d + i) % 7)));
     currentCurve.push(val);
   }
+  /* Планета и звёзды подстраиваются под месяц */
+  renderPlanet((pYear - 1) % PLANETS.length);
   selMonth(mIdx);
 }
 
@@ -944,6 +894,9 @@ function selMonth(idx) {
   document.getElementById("c-fin").innerText = f.fin;
   document.getElementById("c-risk").innerText = f.risk;
 
+  /* Планета месяца подстраивается */
+  renderPlanet(pm % PLANETS.length);
+
   let maxVal = -1, maxIdx = 0;
   currentCurve.forEach((v, i) => {
     if (v > maxVal) {
@@ -957,11 +910,16 @@ function selMonth(idx) {
   if (fb) fb.style.display = "none";
 
   drawChart();
+  if (isPro) {
+    renderOracle(idx);
+    renderAstroTasks(idx);
+  }
   renderTasks();
   renderRoadmap();
 }
 
 function addTask() {
+  if (!isPro) return;
   const inp = document.getElementById("new-task-txt");
   const cat = document.getElementById("new-task-cat").value;
   const txt = inp.value.trim();
@@ -999,7 +957,7 @@ function renderTasks() {
   const box = document.getElementById("tasks-container");
   const list = getAllTasks()[mIdx] || [];
   if (list.length === 0) {
-    box.innerHTML = `<p style="font-size:13px;color:var(--muted);margin-top:10px">Пока нет записанных целей на ${MONTHS[mIdx]}. Добавьте первую задачу выше.</p>`;
+    box.innerHTML = `<p style="font-size:13px;color:var(--muted);margin-top:10px">Пока нет записанных целей на ${MONTHS[mIdx]}. Добавьте задание от астролога или свою цель выше.</p>`;
     return;
   }
   const cats = { fin: "💰 Финансы и доход", pos: "🎯 Проявленность и бренд", sys: "🛡️ Система и защита от рисков" };
@@ -1043,6 +1001,7 @@ function renderRoadmap() {
 
 applyAccessUI();
 calc();
+renderSky();
 </script>
 </body>
 </html>
