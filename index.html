@@ -53,7 +53,6 @@ input, select { width: 100%; padding: 11px 12px; border: 1px solid rgba(234, 194
 input:focus, select:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(234, 194, 114, 0.2); }
 button.btn-gold { background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%); color: #161005; border: none; padding: 13px 16px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%; box-shadow: 0 6px 20px rgba(200, 147, 59, 0.35); transition: transform 0.15s ease; }
 button.btn-gold:active { transform: scale(0.98); }
-button.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
 .hero { background: linear-gradient(145deg, rgba(46, 28, 92, 0.92) 0%, rgba(19, 14, 42, 0.96) 100%); border: 1px solid rgba(234, 194, 114, 0.45); border-radius: 20px; padding: 18px; margin-bottom: 16px; position: relative; overflow: hidden; }
 .natal-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .natal-wheel-box { width: 128px; height: 128px; flex-shrink: 0; margin: 0 auto; position: relative; }
@@ -77,25 +76,15 @@ button.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
 .astro-card-icon { font-size: 28px; margin-bottom: 6px; }
 .astro-card-name { font-size: 12px; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
 .astro-card-text { font-size: 11.5px; color: #EAE6F8; line-height: 1.35; }
-.lock-tag { font-size: 10px; background: rgba(234, 194, 114, 0.2); color: var(--gold-bright); padding: 2px 7px; border-radius: 10px; margin-top: 6px; }
 .chart-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .svg-wrap { width: 100%; background: rgba(10, 8, 23, 0.75); border-radius: 14px; border: 1px solid rgba(234, 194, 114, 0.25); padding: 10px; }
 svg.chart-svg { width: 100%; height: auto; display: block; }
 .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
 .m-btn { background: rgba(23, 19, 48, 0.85); border: 1px solid rgba(234, 194, 114, 0.25); color: var(--text); padding: 10px 4px; font-size: 13px; border-radius: 11px; cursor: pointer; position: relative; }
 .m-btn.active { background: linear-gradient(135deg, #F3D184 0%, #C8933B 100%); color: #161005; font-weight: 800; border-color: var(--gold-bright); }
-.m-btn.locked-m { opacity: 0.78; }
 .m-btn.has-tasks::after { content: "•"; color: var(--gold-bright); font-size: 18px; position: absolute; top: 1px; right: 6px; line-height: 1; }
 .card h3 { font-size: 15px; color: var(--gold-bright); margin-bottom: 6px; }
 .card p { font-size: 14px; color: #ECE8F8; }
-.paywall-inline { background: linear-gradient(145deg, rgba(61, 34, 112, 0.96) 0%, rgba(22, 16, 48, 0.98) 100%); border: 2px solid var(--gold); border-radius: 20px; padding: 20px 16px; text-align: center; margin-bottom: 16px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
-.paywall-inline h3 { font-size: 18px; color: var(--gold-bright); margin-bottom: 8px; }
-.paywall-inline p { font-size: 13.5px; color: #E2DCF5; margin-bottom: 14px; }
-.pay-link-btn { display: block; width: 100%; background: linear-gradient(135deg, #0077FF 0%, #0056CC 100%); color: #FFF; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px; border-radius: 12px; border: none; cursor: pointer; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(0, 119, 255, 0.4); }
-.copy-pay-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(234, 194, 114, 0.35); color: var(--gold-bright); font-size: 12px; padding: 8px 12px; border-radius: 10px; cursor: pointer; margin-bottom: 14px; width: 100%; }
-.unlock-row { display: flex; gap: 8px; }
-.unlock-row input { text-align: center; font-weight: 700; letter-spacing: 1px; }
-.unlock-row button { width: auto; white-space: nowrap; padding: 11px 16px; }
 .feedback { background: var(--ok-bg); color: var(--ok-txt); padding: 12px 14px; border-radius: 12px; font-size: 13px; margin: 12px 0; border: 1px solid rgba(134, 239, 172, 0.35); display: none; }
 .task-group { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(234, 194, 114, 0.25); }
 .tg-title { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 6px; text-transform: uppercase; }
@@ -105,7 +94,6 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
 .del-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 0 4px; }
 .roadmap-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid rgba(234, 194, 114, 0.2); cursor: pointer; font-size: 14px; }
 .roadmap-row:last-child { border-bottom: none; }
-.hidden { display: none !important; }
 
 /* === Карта ориентира месяца === */
 .oracle-card { position: relative; margin: 14px 0 6px; perspective: 1200px; min-height: 190px; }
@@ -171,7 +159,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
       <div class="brand-title">✦ Бизнес-компас 2027</div>
       <div class="brand-sub">Астрологическая карта финансов и решений</div>
     </div>
-    <div class="status-pill" id="access-badge">🎁 Бесплатный просмотр</div>
+    <div class="status-pill" id="access-badge">✨ Полный доступ</div>
   </div>
 
   <div class="panel">
@@ -272,19 +260,17 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
       <div class="astro-card" id="card-0" onclick="flipCard(0)">
         <div class="astro-card-icon">🌙</div>
         <div class="astro-card-name">Карта дня</div>
-        <div class="astro-card-text" id="card-txt-0">Нажмите, чтобы вытянуть бесплатный совет дня</div>
+        <div class="astro-card-text" id="card-txt-0">Нажмите, чтобы вытянуть совет дня</div>
       </div>
       <div class="astro-card" id="card-1" onclick="flipCard(1)">
         <div class="astro-card-icon">☀️</div>
         <div class="astro-card-name">Денежный код</div>
         <div class="astro-card-text" id="card-txt-1">Главный источник прибыли в 2027 году</div>
-        <span class="lock-tag" id="lock-c1">🔒 В полном раскладе</span>
       </div>
       <div class="astro-card" id="card-2" onclick="flipCard(2)">
         <div class="astro-card-icon">⭐</div>
         <div class="astro-card-name">Карта сделок</div>
         <div class="astro-card-text" id="card-txt-2">Лучшая тактика переговоров и роста</div>
-        <span class="lock-tag" id="lock-c2">🔒 В полном раскладе</span>
       </div>
     </div>
   </div>
@@ -309,7 +295,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
       <p><b>🛡️ Защита от рисков:</b> <span id="c-risk"></span></p>
     </div>
 
-    <div id="oracle-wrap" class="hidden">
+    <div id="oracle-wrap">
       <div class="oracle-card" id="oracle-card" onclick="flipOracle()">
         <div class="oracle-inner">
           <div class="oracle-face oracle-back">
@@ -330,20 +316,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
     </div>
   </div>
 
-  <div id="paywall-box" class="paywall-inline">
-    <h3>✨ Открыть полный астро-расклад на весь 2027 год</h3>
-    <p>Вы посмотрели бесплатный старт (Январь 2027 и Карту дня). Откройте прогноз на все 12 месяцев, 3 персональные карты года, Карту ориентира месяца и готовые задания от астролога в трекере целей.</p>
-    <button class="pay-link-btn" onclick="openSenlerPay()">💳 Оплатить полный расклад (300 ₽)</button>
-    <button class="copy-pay-btn" id="copy-link-btn" onclick="copySenlerLink()">📋 Скопировать ссылку на оплату (если не открылось в ВК)</button>
-    <p style="font-size:13px;color:#E2DCF5;margin-bottom:8px">Уже оплатили в Senler? Введите ключ из сообщения:</p>
-    <div class="unlock-row">
-      <input id="code-in" type="text" placeholder="— — — — — —" autocomplete="off" spellcheck="false">
-      <button class="btn-gold" onclick="unlock()">Открыть</button>
-    </div>
-    <p id="err" style="color:#FCA5A5;font-size:12.5px;margin-top:8px;display:none">Неверный ключ доступа. Проверьте сообщение от бота ВК.</p>
-  </div>
-
-  <div id="pro-planner" class="card hidden">
+  <div id="pro-planner" class="card">
     <h3>🧭 Планер задач на <span id="task-m-name">Январь</span> 2027</h3>
 
     <div class="astro-tasks-box" id="astro-tasks-box">
@@ -387,24 +360,11 @@ try {
   }
 } catch (e) {}
 
-/* === ЗАШИФРОВАННЫЕ КЛЮЧИ ДОСТУПА (SHA-256) ===
-   В исходнике больше нет открытых кодов и подсказок.
-   Список хешей соответствует валидным ключам из Senler.
-   Вставьте сюда реальные хеши ваших кодов. */
-const VALID_HASHES = [
-  // Пример получения хеша в консоли браузера:
-  // crypto.subtle.digest("SHA-256", new TextEncoder().encode("PROFIT27"))
-  //   .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")))
-];
-
-const SENLER_URL = "https://vk.com";
 const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 
-let isPro = localStorage.getItem("compass2027_pro") === "1";
 let pYear = 1;
 let mIdx = 0;
 let currentCurve = [];
-let openedCards = [false, false, false];
 let oracleFlipped = false;
 
 const ZODIACS = [
@@ -539,90 +499,7 @@ function getZodiac(month, day) {
   return ZODIACS[0];
 }
 
-async function sha256Hex(text) {
-  const enc = new TextEncoder().encode(text);
-  const buf = await crypto.subtle.digest("SHA-256", enc);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function unlock() {
-  const val = document.getElementById("code-in").value.trim().toUpperCase();
-  const err = document.getElementById("err");
-  if (!val) {
-    err.style.display = "block";
-    err.innerText = "Введите ключ доступа.";
-    return;
-  }
-  try {
-    const hash = await sha256Hex(val);
-    if (VALID_HASHES.includes(hash)) {
-      isPro = true;
-      localStorage.setItem("compass2027_pro", "1");
-      err.style.display = "none";
-      applyAccessUI();
-      selMonth(mIdx);
-      document.getElementById("code-in").value = "";
-    } else {
-      err.style.display = "block";
-      err.innerText = "Неверный ключ доступа. Проверьте сообщение от бота ВК.";
-    }
-  } catch (e) {
-    err.style.display = "block";
-    err.innerText = "Ошибка проверки ключа. Обновите страницу.";
-  }
-}
-
-function openSenlerPay() {
-  try {
-    if (window.vkBridge && window.vkBridge.isEmbedded && window.vkBridge.isEmbedded()) {
-      window.vkBridge.send("VKWebAppOpenApp", {
-        app_id: 5898182,
-        location: "_-155381161#s=4144986"
-      }).catch(function() {
-        window.open(SENLER_URL, "_blank");
-      });
-      return;
-    }
-  } catch (e) {}
-  window.open(SENLER_URL, "_blank");
-}
-
-function copySenlerLink() {
-  const btn = document.getElementById("copy-link-btn");
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(SENLER_URL);
-  }
-  btn.innerText = "✅ Ссылка скопирована! Вставьте её в браузер";
-  setTimeout(function() {
-    btn.innerText = "📋 Скопировать ссылку на оплату (если не открылось в ВК)";
-  }, 3000);
-}
-
-function applyAccessUI() {
-  const badge = document.getElementById("access-badge");
-  const payBox = document.getElementById("paywall-box");
-  const planner = document.getElementById("pro-planner");
-  const oracleWrap = document.getElementById("oracle-wrap");
-  if (isPro) {
-    badge.innerText = "👑 Полный расклад активен";
-    payBox.classList.add("hidden");
-    planner.classList.remove("hidden");
-    oracleWrap.classList.remove("hidden");
-    document.getElementById("lock-c1").classList.add("hidden");
-    document.getElementById("lock-c2").classList.add("hidden");
-  } else {
-    badge.innerText = "🎁 Бесплатный просмотр";
-    payBox.classList.remove("hidden");
-    planner.classList.add("hidden");
-    oracleWrap.classList.add("hidden");
-  }
-}
-
 function flipCard(idx) {
-  if (idx > 0 && !isPro) {
-    document.getElementById("paywall-box").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
   const card = document.getElementById("card-" + idx);
   const txt = document.getElementById("card-txt-" + idx);
   card.classList.add("opened");
@@ -635,14 +512,12 @@ function flipCard(idx) {
 }
 
 function flipOracle() {
-  if (!isPro) return;
   const card = document.getElementById("oracle-card");
   oracleFlipped = !oracleFlipped;
   card.classList.toggle("flipped", oracleFlipped);
 }
 
 function renderOracle(idx) {
-  if (!isPro) return;
   const pm = red(pYear + idx + 1);
   const data = ORACLE[pm] || ORACLE[1];
   document.getElementById("oracle-name").innerText = data.name;
@@ -695,7 +570,7 @@ function renderSky() {
   svg.innerHTML = html;
 
   svg.querySelectorAll(".sky-star").forEach(el => {
-    el.addEventListener("click", (ev) => {
+    el.addEventListener("click", () => {
       const i = Number(el.getAttribute("data-i"));
       const star = SKY_STARS[i];
       const tip = document.getElementById("sky-tooltip");
@@ -740,7 +615,6 @@ function renderAstroTasks(idx) {
 }
 
 function addAstroTask(idx, cat, txt) {
-  if (!isPro) return;
   const all = getAllTasks();
   if (!all[idx]) all[idx] = [];
   if (all[idx].some(t => t.txt === txt)) return;
@@ -753,7 +627,6 @@ function addAstroTask(idx, cat, txt) {
 }
 
 function addAllAstroTasks() {
-  if (!isPro) return;
   const pm = red(pYear + mIdx + 1);
   const tasks = ASTRO_TASKS[pm] || ASTRO_TASKS[1];
   const all = getAllTasks();
@@ -847,18 +720,13 @@ function renderMonthsGrid() {
   const all = getAllTasks();
   let html = "";
   MONTHS.forEach((m, i) => {
-    const locked = !isPro && i > 0;
     const hasTasks = (all[i] || []).length > 0;
-    html += `<button class="m-btn ${i === mIdx ? 'active' : ''} ${locked ? 'locked-m' : ''} ${hasTasks ? 'has-tasks' : ''}" onclick="selMonth(${i})"> ${m.slice(0, 3)} ${locked ? '🔒' : ''} </button>`;
+    html += `<button class="m-btn ${i === mIdx ? 'active' : ''} ${hasTasks ? 'has-tasks' : ''}" onclick="selMonth(${i})"> ${m.slice(0, 3)} </button>`;
   });
   grid.innerHTML = html;
 }
 
 function selMonth(idx) {
-  if (idx > 0 && !isPro) {
-    document.getElementById("paywall-box").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
   mIdx = idx;
   renderMonthsGrid();
   const pm = red(pYear + idx + 1);
@@ -884,16 +752,13 @@ function selMonth(idx) {
   if (fb) fb.style.display = "none";
 
   drawChart();
-  if (isPro) {
-    renderOracle(idx);
-    renderAstroTasks(idx);
-  }
+  renderOracle(idx);
+  renderAstroTasks(idx);
   renderTasks();
   renderRoadmap();
 }
 
 function addTask() {
-  if (!isPro) return;
   const inp = document.getElementById("new-task-txt");
   const cat = document.getElementById("new-task-cat").value;
   const txt = inp.value.trim();
@@ -973,7 +838,6 @@ function renderRoadmap() {
   box.innerHTML = count > 0 ? html : `<p style="font-size:13px;color:var(--muted)">Когда вы запишете задачи в любом месяце, здесь появится ваш годовой маршрут.</p>`;
 }
 
-applyAccessUI();
 calc();
 renderSky();
 </script>
