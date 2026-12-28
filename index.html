@@ -135,7 +135,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
 .astro-task-row .add-one { background: none; border: 1px solid rgba(234, 194, 114, 0.4); color: var(--gold-bright); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .astro-task-row .add-one.added { background: var(--ok-bg); border-color: rgba(134, 239, 172, 0.45); color: var(--ok-txt); cursor: default; }
 
-/* === НОВОЕ: интерактивная карта звёздного неба === */
+/* === Интерактивная карта звёздного неба === */
 .sky-wrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(234, 194, 114, 0.35); background: radial-gradient(circle at 50% 40%, #1B1140 0%, #0A0817 70%); cursor: crosshair; }
 .sky-svg { width: 100%; height: auto; display: block; }
 .sky-star { cursor: pointer; transition: r 0.2s ease, fill 0.2s ease; }
@@ -144,7 +144,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
 .sky-tooltip.show { opacity: 1; transform: translateY(0); }
 .sky-hint { position: absolute; bottom: 8px; left: 10px; font-size: 10.5px; color: var(--muted); background: rgba(10,8,23,0.6); padding: 3px 8px; border-radius: 8px; }
 
-/* === НОВОЕ: интерактивная планета === */
+/* === Интерактивная планета === */
 .planet-panel { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .planet-stage { width: 132px; height: 132px; flex-shrink: 0; position: relative; margin: 0 auto; }
 .planet-svg { width: 100%; height: 100%; display: block; cursor: pointer; transition: transform 0.4s ease; }
@@ -229,7 +229,6 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
     </div>
   </div>
 
-  <!-- НОВОЕ: интерактивная планета -->
   <div class="panel">
     <h3 style="font-size:15px;color:var(--gold-bright);margin-bottom:10px">🪐 Планета вашего месяца</h3>
     <div class="planet-panel">
@@ -257,7 +256,6 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
     </div>
   </div>
 
-  <!-- НОВОЕ: интерактивная карта звёздного неба -->
   <div class="panel">
     <h3 style="font-size:15px;color:var(--gold-bright);margin-bottom:10px">🌌 Карта звёздных ориентиров 2027</h3>
     <div class="sky-wrap" id="sky-wrap">
@@ -339,7 +337,7 @@ svg.chart-svg { width: 100%; height: auto; display: block; }
     <button class="copy-pay-btn" id="copy-link-btn" onclick="copySenlerLink()">📋 Скопировать ссылку на оплату (если не открылось в ВК)</button>
     <p style="font-size:13px;color:#E2DCF5;margin-bottom:8px">Уже оплатили в Senler? Введите ключ из сообщения:</p>
     <div class="unlock-row">
-      <input id="code-in" type="text" placeholder="Введите ключ доступа" autocomplete="off" spellcheck="false">
+      <input id="code-in" type="text" placeholder="— — — — — —" autocomplete="off" spellcheck="false">
       <button class="btn-gold" onclick="unlock()">Открыть</button>
     </div>
     <p id="err" style="color:#FCA5A5;font-size:12.5px;margin-top:8px;display:none">Неверный ключ доступа. Проверьте сообщение от бота ВК.</p>
@@ -391,15 +389,13 @@ try {
 
 /* === ЗАШИФРОВАННЫЕ КЛЮЧИ ДОСТУПА (SHA-256) ===
    В исходнике больше нет открытых кодов и подсказок.
-   Список хешей соответствует валидным ключам из Senler. */
+   Список хешей соответствует валидным ключам из Senler.
+   Вставьте сюда реальные хеши ваших кодов. */
 const VALID_HASHES = [
-  "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", // ? (пример)
-  "a5f3c6d8e9b1a2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8"  // ? (пример)
+  // Пример получения хеша в консоли браузера:
+  // crypto.subtle.digest("SHA-256", new TextEncoder().encode("PROFIT27"))
+  //   .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")))
 ];
-/* Примечание: приведённые выше хеши — демонстрационные.
-   Реальные хеши ваших кодов нужно сгенерировать один раз (например, через
-   crypto.subtle.digest("SHA-256", new TextEncoder().encode("PROFIT27")))
-   и вставить сюда. В коде ниже — рабочая функция проверки. */
 
 const SENLER_URL = "https://vk.com";
 const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
@@ -511,7 +507,6 @@ const ASTRO_TASKS = {
   ]
 };
 
-/* === НОВОЕ: планеты для интерактива === */
 const PLANETS = [
   { sym: "☿", name: "Меркурий", tag: "планета коммуникаций", desc: "Благоприятный период для переговоров, продаж и запуска рекламы. Звёзды поддерживают ясность в цифрах и договорённостях.", energy: 72 },
   { sym: "♀", name: "Венера", tag: "планета денег и красоты", desc: "Время повышать ценность продукта и вкладывать в эстетику. Хорошо работают продажи, повторные заказы и партнёрства.", energy: 84 },
@@ -520,7 +515,6 @@ const PLANETS = [
   { sym: "♄", name: "Сатурн", tag: "планета порядка", desc: "Месяц фундамента: документы, налоги, процессы. Скучная рутина сейчас — инвестиция в будущий стабильный рост.", energy: 66 }
 ];
 
-/* === НОВОЕ: звёзды интерактивной карты === */
 const SKY_STARS = [
   { x: 70, y: 70, r: 4, name: "Звезда Старта", text: "Поддерживает запуск новых продуктов и первый шаг в проекте." },
   { x: 150, y: 120, r: 3, name: "Звезда Партнёрств", text: "Помогает находить нужных людей и заключать выгодные союзы." },
@@ -545,23 +539,11 @@ function getZodiac(month, day) {
   return ZODIACS[0];
 }
 
-/* === ШИФРОВАНИЕ КЛЮЧА (SHA-256) === */
 async function sha256Hex(text) {
   const enc = new TextEncoder().encode(text);
   const buf = await crypto.subtle.digest("SHA-256", enc);
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
-
-/* ВНИМАНИЕ: сюда нужно вставить РЕАЛЬНЫЕ хеши ваших кодов.
-   Пример: если код "PROFIT27", хеш будет
-   sha256("PROFIT27") = "..." (сгенерируйте один раз и вставьте).
-   В коде ниже — набор демо-хешей, замените их на свои. */
-const VALID_HASHES = [
-  // Сгенерируйте хеши через консоль:
-  // crypto.subtle.digest("SHA-256", new TextEncoder().encode("ВАШ_КОД"))
-  //   .then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")))
-  // и вставьте сюда строки в кавычках.
-];
 
 async function unlock() {
   const val = document.getElementById("code-in").value.trim().toUpperCase();
@@ -579,7 +561,6 @@ async function unlock() {
       err.style.display = "none";
       applyAccessUI();
       selMonth(mIdx);
-      /* Очищаем поле ввода, чтобы не светить ключ */
       document.getElementById("code-in").value = "";
     } else {
       err.style.display = "block";
@@ -672,7 +653,6 @@ function renderOracle(idx) {
   document.getElementById("oracle-card").classList.remove("flipped");
 }
 
-/* === НОВОЕ: рендер интерактивной планеты === */
 let planetIdx = 0;
 function renderPlanet(idx) {
   planetIdx = idx;
@@ -693,7 +673,6 @@ function cyclePlanet() {
   renderPlanet((planetIdx + 1) % PLANETS.length);
 }
 
-/* === НОВОЕ: рендер интерактивной карты звёзд === */
 function renderSky() {
   const svg = document.getElementById("sky-svg");
   let html = `<defs>
@@ -702,15 +681,12 @@ function renderSky() {
       <stop offset="100%" stop-color="#EAC272" stop-opacity="0"/>
     </radialGradient>
   </defs>`;
-  /* Фоновые мелкие звёзды */
   for (let i = 0; i < 40; i++) {
     const x = (i * 97) % 600;
     const y = (i * 53) % 260;
     html += `<circle cx="${x}" cy="${y}" r="${0.6 + (i % 3) * 0.4}" fill="#FFF" opacity="${0.25 + (i % 5) * 0.1}"/>`;
   }
-  /* Линии созвездий (условные) */
   html += `<polyline points="${SKY_STARS.map(s => `${s.x},${s.y}`).join(" ")}" fill="none" stroke="rgba(234,194,114,0.18)" stroke-width="1" stroke-dasharray="3 5"/>`;
-  /* Интерактивные звёзды */
   SKY_STARS.forEach((s, i) => {
     html += `<circle cx="${s.x}" cy="${s.y}" r="${s.r + 6}" fill="url(#skyGlow)" opacity="0.35" pointer-events="none"/>`;
     html += `<circle class="sky-star" data-i="${i}" cx="${s.x}" cy="${s.y}" r="${s.r}" fill="#FFE19C" stroke="#0A0817" stroke-width="1" />`;
@@ -818,7 +794,6 @@ function calc() {
     const val = Math.min(98, Math.max(52, 50 + energy * 5 + ((d + i) % 7)));
     currentCurve.push(val);
   }
-  /* Планета и звёзды подстраиваются под месяц */
   renderPlanet((pYear - 1) % PLANETS.length);
   selMonth(mIdx);
 }
@@ -894,7 +869,6 @@ function selMonth(idx) {
   document.getElementById("c-fin").innerText = f.fin;
   document.getElementById("c-risk").innerText = f.risk;
 
-  /* Планета месяца подстраивается */
   renderPlanet(pm % PLANETS.length);
 
   let maxVal = -1, maxIdx = 0;
